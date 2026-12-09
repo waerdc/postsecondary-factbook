@@ -1,0 +1,33 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "ERDC Postsecondary & Workforce Factbook"
+  author: "ERDC"
+  date: "4/17/2026"
+  search: true
+  chapters:
+    - index.qmd
+    - part: "Postsecondary Enrollment Measures"
+      chapters: 
+        - annualized_FTE.qmd
+        - annualized_headcount.qmd
+        - course_section_enrollment_funding_source.qmd
+    - part: "Postsecondary Institutional Measures" 
+      chapters:
+        - cost_of_attendance.qmd
+        - debt_at_accumulated_at_institution.qmd
+        - net_price.qmd
+    - part: "Postsecondary Student Characteristics" 
+      chapters:
+        - wa_state_residency_status.qmd
+    
+number-depth: 2
+
+
+bibliography: references.bib
+
+format: html
+     
+always_allow_html: yes

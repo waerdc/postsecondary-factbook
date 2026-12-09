@@ -1,0 +1,221 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+library(webshot)
+```
+
+```{r definitions}
+#| echo: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx"
+                              ,sheet = "POC_definitions")%>%
+    filter(annual_FTE==1)
+
+```
+
+```{r data}
+#| include: false
+POC_data <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet="annual_FTE")
+
+```
+
+# Annual Full-Time Equivalent Enrollment
+
+Annual full-time equivalent (FTE) enrollment is an enrollment metric that provides a standard count of enrollment equivalent to full-time enrollment based on instructional activity.
+
+```{r data_table}
+#| echo: false
+caption_text <- paste("Annual Full-Time Equivalent Enrollment by Sector")
+disclaimer <-paste("Data for most recent academic may be incomplete")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+POC_data%>%
+  arrange(academic_year)%>%
+  mutate(annual_FTE=comma(round(annual_FTE,0)))%>%
+  pivot_wider(names_from = academic_year
+              ,values_from = annual_FTE)%>%
+  select(-system_source)%>%
+datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+    htmltools::tags$em(last_updated),
+    htmltools::tags$br(),
+    htmltools::tags$small(disclaimer)
+        # ,cat(caption_text)
+)
+    ,rownames= FALSE
+    ,escape = FALSE,  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+               ,searching = FALSE)
+               )
+    
+
+
+```
+
+## Recommended Uses
+
+### Most common uses
+
+- Comparing enrollment counts across institutions via a standardized, calendar-agnostic rate.
+
+- Disaggregate enrollment at a course section level to report enrollment by course funding source or by campus, location or delivery site.
+
+### What to know when using this measure
+
+- May mask total number of individuals in populations with high rates of part-time enrollment.
+
+- Recommended to report annual FTE and headcount together.
+
+- Uses course section enrollment as calculation basis, with additional disaggregation available based on course section detail.
+
+- Students may take courses at multiple campuses, unless necessary for the research question, use the student's admit or primary institution instead of the course delivery location.
+
+### Related fields
+
+- FTE is commonly reported with enrollment headcount. See *\[annual_enrollment_headcount\].*
+
+- FTE can be reported by the student's primary enrollment site of the course delivery site. See *\[student_course_enrollment\]* and *\[campus_course_enrollment\]* for additional details. (*Coming soon*).
+
+- FTE is the most common way to compare enrollment trends across institutions and enrollment trends in specific postsecondary programs or funding sources. See *\[course_section_enrollment_funding_source\]* and *\[state funded enrollment\]* (*Coming soon*).
+
+## Links
+
+[State Funded Enrollment Report 2023-24](https://erdc.wa.gov/publications-and-reports/state-funded-enrollment-report-2023-24https://erdc.wa.gov/publications-and-reports/state-funded-enrollment-report-2023-24)
+
+## Definitions
+
+### Operational Definition
+
+Annual full-time equivalent (FTE) enrollment provides total FTE rates by academic year including summer terms. FTE data utilizes end-of-term collections unless otherwise noted. FTE figures are based on the sum of annual attempted credits per student enrolled.
+
+The definition of full-time attempted credits differs by academic level and institutional calendar.
+
+Clock hours are first converted to credit equivalent value. As of the 95-96 academic year, 743 clock hours in one academic year is equivalent to one (1) FTE at Washington community and technical colleges.
+
+For courses offered at the undergraduate level (defined as the 400 course level or below at both public four-year and public two-year institutions), one FTE is equivalent to 45 annual credits. For students enrolled at the graduate level( defined as 500 course level or above), FTE is equivalent to 30 annual credits.
+
+To adjust for four-year institutions or campuses following a semester calendar, FTE is calculated first by term. The term FTE is summed to the annual FTE and divided by the total of non-summer terms in the academic calendar. For institutions and campuses on the semester calendar the sum of the term FTE is divided by two. For, all other quarter-based institutions and campuses the total is divided by three.
+
+### Field Glossary
+
+```{r kbl_definitions}
+#| echo: false
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  # select(-system_source_table
+  #        ,-system_source
+  #        ,-`source table`
+  #        ,-`system name`)%>%
+  select(source_field
+         ,system_reference
+         ,definition
+)%>%
+
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+### Technical Definition
+
+Example SQL logic used for calculating the measure:
+
+```{sql}
+--| eval: false
+
+SELECT 'PCHEES' AS system_source
+		,'Public four-year institutions' AS sector		
+		,academic_year
+		,SUM(term_FTE / fte_annual_rate) AS annual_FTE
+FROM (
+SELECT	academic_year
+		,term
+		,fte_annual_rate
+		,SUM(credit_hours_attempted) / fte_term_rate AS term_FTE
+FROM (SELECT R.academic_year
+			,R.term 
+			,R.index
+			,CASE	WHEN crs.course_level = 2 THEN 10 --Graduate
+					ELSE 15 END AS fte_term_rate
+			,CASE	WHEN R.institution IN ('C050' --  'Eastern Semesterly'
+										,'4705' --'Washington State University'
+										)THEN 2
+					ELSE 3 END AS fte_annual_rate
+			,SUM(R.credit_hours_attempted) AS credit_hours_attempted 
+		FROM  R
+			INNER JOIN  CRS 
+				ON R.academic_year = CRS.academic_year
+					AND R.term = CRS.term 
+					AND R.institution = CRS.institution 
+					AND R.campus =  CRS.campus 
+					AND R.collection = CRS.collection 
+					AND R.course = CRS.course 
+					AND R."section" = CRS."section" 
+					AND R.sector = CRS.sector
+	WHERE R.collection =2
+			AND R.academic_year>=200910
+	GROUP BY R.academic_year
+			,R.term 
+			,R.student_institution
+			,CASE	WHEN course_level  = 2 THEN 10 --Graduate
+				ELSE 15 END 
+			,CASE	WHEN R.institution IN ('C050' --  'Eastern Semesterly'
+									,'4705' --'Washington State University'
+									)THEN 2 ELSE 3 END) QRY
+GROUP BY term
+		,academic_year
+		,fte_term_rate
+		,fte_annual_rate) T
+GROUP BY academic_year
+
+UNION ALL
+
+SELECT 'SBCTC' AS system_source
+		,'Public two-year institutions' AS sector		
+		,academic_year
+		,(FTE/3) AS annual_FTE
+FROM (
+SELECT 	CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) AS academic_year --Formatted year
+			,SUM(CAST(FTE AS DECIMAL(18,3))) AS FTE
+FROM  S
+	/*DQ_Year provides common display*/
+	INNER JOIN (SELECT DISTINCT YEAR
+						,display_year display_year
+					FROM TD) T 
+	ON S.YEAR = T.YEAR 
+GROUP BY display_year )T
+WHERE academic_year>=200910
+
+```
+
+## Change Log
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 5/8/2026    | Initial publication |
+| 10/7/2026   | Format updates      |

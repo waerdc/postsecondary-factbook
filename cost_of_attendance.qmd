@@ -1,0 +1,198 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+library(educationdata)
+
+```
+
+```{r definitions}
+#| echo: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx"
+                              ,sheet = "POC_definitions")%>%
+    filter(cost_of_attendance==1)
+
+```
+
+```{r data}
+#| include: false
+POC_data <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet="cost_of_attendance")%>%
+  filter(UNITID!="380377")#Exclude NW Indian college
+
+```
+
+# Published In-State, On Campus Cost of Attendance
+
+The in-state, on campus, cost of attendance is the official amount of tuition and fees, food and housing, books, course materials, equipment, and other expenses a full-time, first-time degree/certificate-seeking student should expect to pay to attend an institution for an academic year.
+
+Data are reported annually to the Department of Education through the Integrated Postsecondary Data System (IPEDS). Institutions also report cost of attendance for out-of-state students and common living arrangements off-campus. Costs reported to IPEDS by the institution are those amounts used by the financial aid office to determine a student's financial need for the academic year.
+
+*Cost of attendance is not the same as the average net price. Average net price is the average yearly price actually charged to first-time, full-time undergraduate students receiving student aid after deducting such aid.*
+
+```{r data_table}
+#| echo: false
+caption_text <- paste("Cost of Attendance")
+# disclaimer <-paste("Data for most recent academic may be incomplete")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+suppressWarnings( POC_data%>%
+  arrange(INSTNM
+            ,ACADEMIC_YEAR)%>%
+    select(-CINSON)%>%# Remove the column totals to be able to sum across ignorning NA
+  mutate(UNITID = as.factor(UNITID))%>%
+  mutate(across(starts_with("C"), as.numeric))%>%
+    rowwise() %>%
+   mutate(CINSON =sum(c_across(where(is.numeric)), na.rm = TRUE))%>%
+        mutate(across(
+    .cols = c(starts_with("C")),   # include these columns
+     .fns = ~ comma(as.numeric(.x),accuracy = 1)       # format with comma
+  ))%>%
+  select("Institution Name"=INSTNM
+         ,"Academic year"=ACADEMIC_YEAR
+         ,"Total cost of attendance" = CINSON
+         ,"Tuition and fees"	= CHG2AY3
+         ,"Books and supplies" = CHG4AY3
+         ,"Food and housing - on campus" = CHG5AY3
+         ,"Other expenses - on campus" = CHG6AY3
+
+         
+         ))%>%
+  datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+    htmltools::tags$em(last_updated)
+        # ,cat(caption_text)
+)
+    ,rownames= FALSE
+    ,escape = FALSE,  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+               ,searching = TRUE
+               ,scrollY = "200px"
+               ,scrollX = TRUE
+               ,scrollCollapse = TRUE)
+       )
+    
+
+
+```
+
+## Recommended Usage
+
+### Most common uses
+
+- Compare expected costs of attendance across institutions
+
+- Observe year-over-year changes in tuition, fees, and other cost components.
+
+### What to know when using this measure
+
+- Cost of attendance is an estimate of expected cost for full-time, first-time in college students living on campus.
+
+- The cost of attendance measures are used to set financial aid need.
+
+- The actual cost attendance differs for each student depending on my factors like financial aid awards, living arrangements, credits enrolled, or on-campus meal plans.
+
+- Average net price data that accounts for the cost of attendance after all subtracting federal, state, institutional, and private grants and scholarships provides a more accurate of actual costs of attendance and may differ from the published cost of attendance for each institution.
+
+### Related fields
+
+-  Cost of attendance is used to calculate average net price. See *\[average net price\].*
+
+## Links
+
+## Definitions
+
+### Operational Definition
+
+Data originates from the Integrated Post-Secondary Education Data System (IPEDS). Costs reported to IPEDS by the institution are those amounts used by the financial aid office to determine a student's financial need for the academic year, which is typically nine months.
+
+The in-state tuition costs reported by the institutions applies to all students who meet the Washington's residency requirements.
+
+On campus housing costs reported by the institutions applies to all students living in any housing facility that is owned or controlled by the educational institution. On campus housing rates may differ from the published amount depending on the selected living arrangement and location. Institutions provide IPEDS with the typical or average amount a first-time-in-college entering freshman pay for housing.
+
+Full-time enrollment is typically between 12 to 20 quarterly credit.
+
+Additional allowable costs included in the cost of attendance files include:
+
+- Tuition and fees
+
+- Food and housing
+
+- Books, materials, supplies, and equipment, which may include the rental or purchase of a personal computer
+
+- Transportation, which may include, but is not limited to, vehicle maintenance and/or travel costs between campus, residences, and the student’s place of work
+
+- Miscellaneous expenses, which may include other costs and allowances under the law and/or as determined by the institution for a student attending at least half-time such as an allowance for:
+
+  - Dependent care; Study abroad expenses
+
+  - Disability-related expenses
+
+  - Cooperative education costs
+
+  - Professional licensure, certification, or first professional credential costs
+
+  - Federal student loan fees
+
+Other restrictions and limitations may apply to the cost components and allowances, especially for less-than-full-time, correspondence, and incarcerated students.
+
+Reported IPEDS Data appears in the:
+
+- [College Navigator](https://nces.ed.gov/collegenavigator/)
+
+- [College Affordability and Transparency Center](https://collegecost.ed.gov/)
+
+- [College Scorecard](https://collegescorecard.ed.gov/search)
+
+### Field glossary
+
+```{r field_glossary}
+#| echo: false
+
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  dplyr::select(source_field
+         ,"system_reference"= system_source
+         ,definition
+)%>%
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+
+### Technical Definition
+
+Extracted from the IPEDS data system 10/9/2026.
+
+## Change log
+
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 5/8/2026    | Initial publication |
+| 10/7/2026   | Format updates      |

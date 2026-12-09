@@ -1,0 +1,397 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "ERDC Postsecondary & Workforce Factbook",
+    "section": "",
+    "text": "Factbook Introduction\nThe Education Research and Data Center’s (ERDC) Post-secondary Factbook provides is a centralized knowledge repository of the post-secondary and workforce data maintained within Washington’s P20W state-wide longitudinal data system.\nThe Factbook is a coordinated effort to advance data access, literacy, and usage across existing post-secondary and workforce data sources.\nERDC designed this resource to develop consistent data definitions and document appropriate use cases across ERDC’s research reports, dashboards, and data request activities.\nThis resource is intended to support ERDC data users, consumers and contributors.\nFor data users, this resource provides critical contextual knowledge on data sources and data transformations. Researchers using these data can utilize this resource to confidently use ERDC data and align or contrast data transformations with ERDC reports.\nFor consumers, the factbook is a resource to help be more informed about reports and dashboards that utilize ERDC post-secondary and workforce data. This resource provides additional context for common metrics and intended use of these data.\nFor data contributors, the factbook is a collaborative transparency tool that seeks to provide insights into ERDC’s data transformation methodology and common calculated fields. This resource allows data contributors to help ERDC refine these common definitions, incorporate important contextual knowledge, and communicate critical information to users and consumers of these data.\nThe documentation is subject to change.",
+    "crumbs": [
+      "Factbook Introduction"
+    ]
+  },
+  {
+    "objectID": "annualized_FTE.html",
+    "href": "annualized_FTE.html",
+    "title": "1  Annual Full-Time Equivalent Enrollment",
+    "section": "",
+    "text": "1.1 Recommended Uses\nAnnual full-time equivalent (FTE) enrollment is an enrollment metric that provides a standard count of enrollment equivalent to full-time enrollment based on instructional activity.",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Annual Full-Time Equivalent Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_FTE.html#recommended-uses",
+    "href": "annualized_FTE.html#recommended-uses",
+    "title": "1  Annual Full-Time Equivalent Enrollment",
+    "section": "",
+    "text": "Most common uses\n\nComparing enrollment counts across institutions via a standardized, calendar-agnostic rate.\nDisaggregate enrollment at a course section level to report enrollment by course funding source or by campus, location or delivery site.\n\n\n\nWhat to know when using this measure\n\nMay mask total number of individuals in populations with high rates of part-time enrollment.\nRecommended to report annual FTE and headcount together.\nUses course section enrollment as calculation basis, with additional disaggregation available based on course section detail.\nStudents may take courses at multiple campuses, unless necessary for the research question, use the student’s admit or primary institution instead of the course delivery location.\n\n\n\nRelated fields\n\nFTE is commonly reported with enrollment headcount. See [annual_enrollment_headcount].\nFTE can be reported by the student’s primary enrollment site of the course delivery site. See [student_course_enrollment] and [campus_course_enrollment] for additional details. (Coming soon).\nFTE is the most common way to compare enrollment trends across institutions and enrollment trends in specific postsecondary programs or funding sources. See [course_section_enrollment_funding_source] and [state funded enrollment] (Coming soon).",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Annual Full-Time Equivalent Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_FTE.html#links",
+    "href": "annualized_FTE.html#links",
+    "title": "1  Annual Full-Time Equivalent Enrollment",
+    "section": "1.2 Links",
+    "text": "1.2 Links\nState Funded Enrollment Report 2023-24",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Annual Full-Time Equivalent Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_FTE.html#definitions",
+    "href": "annualized_FTE.html#definitions",
+    "title": "1  Annual Full-Time Equivalent Enrollment",
+    "section": "1.3 Definitions",
+    "text": "1.3 Definitions\n\nOperational Definition\nAnnual full-time equivalent (FTE) enrollment provides total FTE rates by academic year including summer terms. FTE data utilizes end-of-term collections unless otherwise noted. FTE figures are based on the sum of annual attempted credits per student enrolled.\nThe definition of full-time attempted credits differs by academic level and institutional calendar.\nClock hours are first converted to credit equivalent value. As of the 95-96 academic year, 743 clock hours in one academic year is equivalent to one (1) FTE at Washington community and technical colleges.\nFor courses offered at the undergraduate level (defined as the 400 course level or below at both public four-year and public two-year institutions), one FTE is equivalent to 45 annual credits. For students enrolled at the graduate level( defined as 500 course level or above), FTE is equivalent to 30 annual credits.\nTo adjust for four-year institutions or campuses following a semester calendar, FTE is calculated first by term. The term FTE is summed to the annual FTE and divided by the total of non-summer terms in the academic calendar. For institutions and campuses on the semester calendar the sum of the term FTE is divided by two. For, all other quarter-based institutions and campuses the total is divided by three.\n\n\nField Glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nPCHEES: Course\n\n\ncourse_level\nDerived from PCH-E0720\nNA\n\n\ncourse_number\nPCH-E0720: Course Number\nA standardized 3-digit course catalog number for a course section offered by a reporting institution, where the first digit indicates the course level for the course section. 0 indicates a pre-undergraduate level course, 1 to 2 indicates a lower-level undergraduate course, 3 to 4 indicates an upper-level undergraduate course, and 5 or higher indicates a graduate/professional level course\n\n\nPCHEES: Registration\n\n\nacademic_year\nPCH-E0010: Enrollment Year\nThe academic year to which a collection file’s reporting term belongs, a 12 month period extending from the beginning of summer term of one calendar year to the end of spring term of the next calendar year\n\n\nterm\nPCH-E0050: Enrollment Term\nThe academic term (either a quarter or a semester) being reported in a collection file\n\n\ninstitution\nPCH-E0090: Institution ID\nThe unique four-digit CEEB code for a reporting institution\n\n\ncampus\nPCH-E0092: Course Provider Campus ID\nA unique two-digit code identifying a campus of a reporting institution that offers course sections for baccalaureate or post-baccalaureate credit\n\n\ncollection\nSystem variable\nIndicator for day 10 or final collection\n\n\ncourse\nPCH-E0700: Course ID\nTwelve-character alphanumeric code that uniquely identifies a distinct (single- or multiple-section) for-credit course offered by a reporting institution during a reporting term\n\n\nsection\nPCH-E0710: Course Section ID\nA six- character alphanumeric string that individuates multiple sections of the same course offered by a reporting institution during a reporting term\n\n\ncredit_hours_attempted\nPCH-E0880: Course Section Credit Hours Attempted\nCredit hours attempted by a student in a (registration for a) course section offered by a reporting institution\n\n\nSBCTC: STUCLASS\n\n\nDQ_year\nYEAR\nA three-character field identifying the academic year. The academic year begins with summer quarter and ends with spring quarter.\n\n\nFTE\nFTE\nThe quarterly FTE for the student in the class. The FTE is calculated by dividing the CR_EQUIV value by 15.\n\n\n\n\n\n\n\nTechnical Definition\nExample SQL logic used for calculating the measure:\n\nSELECT 'PCHEES' AS system_source\n        ,'Public four-year institutions' AS sector      \n        ,academic_year\n        ,SUM(term_FTE / fte_annual_rate) AS annual_FTE\nFROM (\nSELECT  academic_year\n        ,term\n        ,fte_annual_rate\n        ,SUM(credit_hours_attempted) / fte_term_rate AS term_FTE\nFROM (SELECT R.academic_year\n            ,R.term \n            ,R.index\n            ,CASE   WHEN crs.course_level = 2 THEN 10 --Graduate\n                    ELSE 15 END AS fte_term_rate\n            ,CASE   WHEN R.institution IN ('C050' --  'Eastern Semesterly'\n                                        ,'4705' --'Washington State University'\n                                        )THEN 2\n                    ELSE 3 END AS fte_annual_rate\n            ,SUM(R.credit_hours_attempted) AS credit_hours_attempted \n        FROM  R\n            INNER JOIN  CRS \n                ON R.academic_year = CRS.academic_year\n                    AND R.term = CRS.term \n                    AND R.institution = CRS.institution \n                    AND R.campus =  CRS.campus \n                    AND R.collection = CRS.collection \n                    AND R.course = CRS.course \n                    AND R.\"section\" = CRS.\"section\" \n                    AND R.sector = CRS.sector\n    WHERE R.collection =2\n            AND R.academic_year&gt;=200910\n    GROUP BY R.academic_year\n            ,R.term \n            ,R.student_institution\n            ,CASE   WHEN course_level  = 2 THEN 10 --Graduate\n                ELSE 15 END \n            ,CASE   WHEN R.institution IN ('C050' --  'Eastern Semesterly'\n                                    ,'4705' --'Washington State University'\n                                    )THEN 2 ELSE 3 END) QRY\nGROUP BY term\n        ,academic_year\n        ,fte_term_rate\n        ,fte_annual_rate) T\nGROUP BY academic_year\n\nUNION ALL\n\nSELECT 'SBCTC' AS system_source\n        ,'Public two-year institutions' AS sector       \n        ,academic_year\n        ,(FTE/3) AS annual_FTE\nFROM (\nSELECT  CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) AS academic_year --Formatted year\n            ,SUM(CAST(FTE AS DECIMAL(18,3))) AS FTE\nFROM  S\n    /*DQ_Year provides common display*/\n    INNER JOIN (SELECT DISTINCT YEAR\n                        ,display_year display_year\n                    FROM TD) T \n    ON S.YEAR = T.YEAR \nGROUP BY display_year )T\nWHERE academic_year&gt;=200910",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Annual Full-Time Equivalent Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_FTE.html#change-log",
+    "href": "annualized_FTE.html#change-log",
+    "title": "1  Annual Full-Time Equivalent Enrollment",
+    "section": "1.4 Change Log",
+    "text": "1.4 Change Log\n\n\n\nChange Date\nDescription\n\n\n\n\n5/8/2026\nInitial publication\n\n\n10/7/2026\nFormat updates",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Annual Full-Time Equivalent Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_headcount.html",
+    "href": "annualized_headcount.html",
+    "title": "2  Annual Headcount Enrollment",
+    "section": "",
+    "text": "2.1 Recommended Uses\nAnnual Headcount Enrollment is an enrollment measure that counts the number of unique individuals enrolled at a post-secondary institution.",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Annual Headcount Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_headcount.html#recommended-uses",
+    "href": "annualized_headcount.html#recommended-uses",
+    "title": "2  Annual Headcount Enrollment",
+    "section": "",
+    "text": "Most common uses\n\nReporting total persons enrolled in a postsecondary institution.\nReporting enrollment totals by demographic characteristics, program participation, or other enrollment disaggregation.\nReporting outcome measures like student retention and graduation rates.\n\n\n\nWhat to know when using this measure\n\nConsider the context of the data table provided. Depending on the aggregation of the table, a student maybe counted multiple times in a data table.\n\n\n\nRelated fields\n\nHeadcount is often reported with full time equivalence rates. See [annual_FTE].",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Annual Headcount Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_headcount.html#links",
+    "href": "annualized_headcount.html#links",
+    "title": "2  Annual Headcount Enrollment",
+    "section": "2.2 Links",
+    "text": "2.2 Links\n\nFor public four-year enrollment data see: Education Research and Data Center’s Statewide Public Four-Year Dashboard\nFor public two-year enrollment data see: State Board of Community and Technical Colleges’: Enrollment Data Dashboard\n\nNote that data published in ERDC’s Statewide Public Four-Year Dashboard may differ slightly from the data published in this factbook due to data extract timing.",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Annual Headcount Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_headcount.html#definitions",
+    "href": "annualized_headcount.html#definitions",
+    "title": "2  Annual Headcount Enrollment",
+    "section": "2.3 Definitions",
+    "text": "2.3 Definitions\n\nOperational Definition\nAnnual Enrollment Headcount provides the count of individual persons enrolled for credit at a post-secondary institution.\nEach enrolled person is counted once per academic year at the level of aggregation provided. A student enrolled in both a public two-year and public four-year institution in the same academic year is counted twice, once at each sector level. Annual headcount reported at the sector level will be lower than the cumulative headcount by institution because students may enroll at multiple institutions in the same academic year.\nFor four-year institutions, a person must be enrolled in a credit-bearing course.\nFor two-year institutions, ERDC aligns reporting with the Enrollment Data Dashboard maintained by the State Board of Community and Technical Colleges (SBCTC) found here: SBCTC - Enrollment Data Dashboard. Headcount only includes persons enrolled with a with a state, contract, or student fund source, and is eligible for reporting based on the MIS_STAT field. For additional detail on the types of enrollment status excluded from the headcount see FEE_PAY_STATUS in the SBCTC STUCLASS documentation: STUCLASS Data Dictionary\nAnnual headcount includes all academic terms including summer terms unless otherwise noted.\n\n\nField Glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nPCHEES: Registration\n\n\nacademic_year\nPCH-E0010: Enrollment Year\nThe academic year to which a collection file’s reporting term belongs, a 12 month period extending from the beginning of summer term of one calendar year to the end of spring term of the next calendar year\n\n\ncollection\nSystem variable\nIndicator for day 10 or final collection\n\n\ncredit_hours_attempted\nPCH-E0880: Course Section Credit Hours Attempted\nCredit hours attempted by a student in a (registration for a) course section offered by a reporting institution\n\n\nstudent_institution\nPCH-E0310: Student ID (Institution)\nUnique student identification code maintained at a reporting institution.\n\n\nSBCTC: Student\n\n\nDW_KEY\nDW_KEY\nThe SBCTC Data Warehouse system-wide unique identifier assigned to each student. This field is used to track students longitudinally across all colleges. This field is used across all student related tables in the Data Warehouse and is not college specific.\n\n\nMIS_STAT\nMIS_STAT\nA one-digit field used to distinguish whether or not a student is eligible to be counted for state funding.\n\n\nFUND_SOURCE_PRIORITY_CATEGORY\nFUND_SOURCE_PRIORITY_CATEGORY\nA one-character code that collapses the prioritized FUND_SOURCE_PRIORITY field into 3 categories of funding: State, Contract and MIS-STU-D.\n\n\nDQ_year\nYEAR\nA three-character field identifying the academic year. The academic year begins with summer quarter and ends with spring quarter.\n\n\n\n\n\n\n\nTechnical Definition\nExample SQL logic used for calculating the measure:\n\nSELECT *\nFROM (\nSELECT  'PCHEES' AS system_source\n        ,'Public four-year institutions' AS sector      \n        ,R.academic_year\n        ,COUNT(DISTINCT R.index) AS headcount\n        FROM  R\n    WHERE R.collection =2\n            AND R.academic_year&gt;=200910\n            AND R.credit_hours_attempted&gt;0\n    GROUP BY R.academic_year\n\nUNION ALL\nSELECT 'SBCTC' AS system_source\n        ,'Public two-year institutions' AS sector   \n        ,CAST(T.year  - 1 AS VARCHAR)+ RIGHT(T.year,2) AS academic_year --Formatted year\n        ,COUNT(DISTINCT index)\nFROM S S\n    /*DQ_Year provides common display*/\n    INNER JOIN (SELECT DISTINCT YEAR\n                        ,display_year\n                    FROM TD) T\n    ON S.YEAR = T.YEAR \nWHERE CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2)&gt;=200910\n    AND S.MIS_STAT &lt;&gt;0\n    AND S.FUND_SOURCE_PRIORITY_CATEGORY IS NOT NULL\nGROUP BY CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) --Formatted year\n) U\nORDER BY sector     \n            ,academic_year",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Annual Headcount Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "annualized_headcount.html#change-log",
+    "href": "annualized_headcount.html#change-log",
+    "title": "2  Annual Headcount Enrollment",
+    "section": "2.4 Change Log",
+    "text": "2.4 Change Log\n\n\n\nChange Date\nDescription\n\n\n\n\n5/20/2026\nInitial publication",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Annual Headcount Enrollment</span>"
+    ]
+  },
+  {
+    "objectID": "course_section_enrollment_funding_source.html",
+    "href": "course_section_enrollment_funding_source.html",
+    "title": "3  Course Section Enrollment Funding Source",
+    "section": "",
+    "text": "3.1 Recommended Uses\nThe course section enrollment funding source describes the primary fund source that covers a student’s enrollment in a course section. These data are primarily used to identify enrollment in state-funded courses including state-funded dual enrollment courses such as Running Start and College in the High School.\nERDC primarily uses course section enrollment to classify enrollment into state- and non-state-funded enrollment. State funded enrollment includes both state funds appropriated to the institution providing the course as well as state-funded contracts. State-funded contracts are often labeled as other-state funding.\nCourse section enrollment funding also includes fund sources for high school dual credit courses and non-state funded sources. Non-state funded sources include other contract funded, student self-funded, and waiver-based funded course section enrollment.\nFour-year institutions report these data by course section. Two-year institutions report these data by student course section enrollment status.",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Section Enrollment Funding Source</span>"
+    ]
+  },
+  {
+    "objectID": "course_section_enrollment_funding_source.html#recommended-uses",
+    "href": "course_section_enrollment_funding_source.html#recommended-uses",
+    "title": "3  Course Section Enrollment Funding Source",
+    "section": "",
+    "text": "Most common uses\n\nProvide full-time-equivalent enrollment trends in state-funded courses.\nIdentify enrollment in high school dual enrollment programs like Running Start and College in the High School.\n\n\n\nWhat to know when using this measure\n\nStudents may enroll in multiple courses with different funding sources. When reporting enrollment by funding source, use full-time-equivalency rates to provide an accurate, comparable enrollment rate.\nFor four-year institutions, use the primary student enrollment campus for reporting unless examining campus-specific enrollment trends. ERDC typically reports these data by the primary student enrollment campus.\n\n\n\nRelated fields\n\nFTE is commonly used to report enrollment by course section enrollment funding source. See [annual_FTE].\nSee [student_course_enrollment] and [campus_course_enrollment] for additional details. (Coming soon).",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Section Enrollment Funding Source</span>"
+    ]
+  },
+  {
+    "objectID": "course_section_enrollment_funding_source.html#links",
+    "href": "course_section_enrollment_funding_source.html#links",
+    "title": "3  Course Section Enrollment Funding Source",
+    "section": "3.2 Links",
+    "text": "3.2 Links",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Section Enrollment Funding Source</span>"
+    ]
+  },
+  {
+    "objectID": "course_section_enrollment_funding_source.html#definitions",
+    "href": "course_section_enrollment_funding_source.html#definitions",
+    "title": "3  Course Section Enrollment Funding Source",
+    "section": "3.3 Definitions",
+    "text": "3.3 Definitions\n\nOperational Definitions\nCourse section enrollment funding is specified at the student and course section level. Calculations of enrollment by funding source typically reported in term of student full-time equivalency rates. Due to data limitations, some institutions may request that specific funding types for summer terms be excluded from output. Specifically, ERDC excludes state-funded and state-funded contract FTE from any summer reporting starting in 2026.\n\n\nField Glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nPCHEES: Course\n\n\ncourse_level\nDerived from PCH-E0720\nNA\n\n\ncourse_number\nPCH-E0720: Course Number\nA standardized 3-digit course catalog number for a course section offered by a reporting institution, where the first digit indicates the course level for the course section. 0 indicates a pre-undergraduate level course, 1 to 2 indicates a lower-level undergraduate course, 3 to 4 indicates an upper-level undergraduate course, and 5 or higher indicates a graduate/professional level course\n\n\nPCHEES: Registration\n\n\nacademic_year\nPCH-E0010: Enrollment Year\nThe academic year to which a collection file’s reporting term belongs, a 12 month period extending from the beginning of summer term of one calendar year to the end of spring term of the next calendar year\n\n\nterm\nPCH-E0050: Enrollment Term\nThe academic term (either a quarter or a semester) being reported in a collection file\n\n\ninstitution\nPCH-E0090: Institution ID\nThe unique four-digit CEEB code for a reporting institution\n\n\ncampus\nPCH-E0092: Course Provider Campus ID\nA unique two-digit code identifying a campus of a reporting institution that offers course sections for baccalaureate or post-baccalaureate credit\n\n\ncollection\nSystem variable\nIndicator for day 10 or final collection\n\n\ncourse\nPCH-E0700: Course ID\nTwelve-character alphanumeric code that uniquely identifies a distinct (single- or multiple-section) for-credit course offered by a reporting institution during a reporting term\n\n\nsection\nPCH-E0710: Course Section ID\nA six- character alphanumeric string that individuates multiple sections of the same course offered by a reporting institution during a reporting term\n\n\ncredit_hours_attempted\nPCH-E0880: Course Section Credit Hours Attempted\nCredit hours attempted by a student in a (registration for a) course section offered by a reporting institution\n\n\nfunding_source\nPCH-E0860: Course Section Registration Funding Source\nThree-digit code indicating the funding source for a course section registration, this being the primary type of state funds (if any) that covers all or part of a student's enrollment in a course section.\n\n\nSBCTC: STUCLASS\n\n\nDQ_year\nYEAR\nA three-character field identifying the academic year. The academic year begins with summer quarter and ends with spring quarter.\n\n\nFTE\nFTE\nThe quarterly FTE for the student in the class. The FTE is calculated by dividing the CR_EQUIV value by 15.\n\n\nFUND_SOURCE_ENROLLMENT\nFUND_SOURCE_ENROLLMENT\nThis is an alpha code used to describe the fund source for the enrollment (a student in a class). The same fund source enrollment may not apply to all students in the same class. For example, a running start student or international student may be enrolled in a state supported class, but those students are reported as contract. Also, a student may not have the same fund source enrollment in all of their classes. This field is based on the funding source of the class (FUND_SOURCE_CAT) and the status of the enrollment (STU_CLASS_STAT).\n\n\n\n\n\n\n\nTechnical Definition\nExample logic used for calculating the measure:\n\nSELECT 'PCHEES' AS system_source\n        ,'Public four-year institutions' AS sector      \n        ,academic_year\n        ,funding_source\n        ,funding_source_desc\n        ,SUM(term_FTE / fte_annual_rate) AS annual_FTE\nFROM (\nSELECT  academic_year\n        ,term\n        ,fte_annual_rate\n        ,funding_source\n        ,funding_source_desc\n        ,SUM(credit_hours_attempted) / fte_term_rate AS term_FTE\nFROM (SELECT S.academic_year\n            ,S.term \n            ,S.index\n            ,S.institution\n            ,S.campus\n            ,R.funding_source\n            ,CASE WHEN funding_source = '100' THEN 'State Funds Appropriated to Institution Providing Course' \n                WHEN funding_source = '201' THEN 'State-Funded Contract with SBCTC for EWU & Clark College Partnership' \n                WHEN funding_source = '203' THEN 'State-Funded Contract with SBCTC for CWU & Edmonds Community College Partnership' \n                WHEN funding_source = '204' THEN 'State-Funded Contract with SBCTC for CWU & Pierce College Partnership' \n                WHEN funding_source = '205' THEN 'State-Funded Contract with WSU for CWU & U Center of N Puget Sound Partnership' \n                WHEN funding_source = '206' THEN 'State-Funded Contract with WSU for TESC & U Center of N Puget Sound Partnership' \n                WHEN funding_source = '207' THEN 'State-Funded Contract with WSU for WWU & U Center of N Puget Sound Partnership'\n                WHEN funding_source = '208' THEN 'State-Funded Contract with WSU for UW-Bothell & U Center of N Puget Sound Partnership' \n                WHEN funding_source = '209' THEN 'State-Funded Contract with SBCTC for WSU & Olympic College Partnership' \n                WHEN funding_source = '210' THEN 'State-Funded Contract with SBCTC for WWU & Olympic College Partnership' \n                WHEN funding_source = '211' THEN 'State-Funded Contract with SBCTC for WWU & Peninsula College Partnership' \n                WHEN funding_source = '301' THEN 'State-Funded Contract for Running Start Courses' \n                WHEN funding_source = '302' THEN 'Other State Funding Dual Enrollment Taught at Institution' \n                WHEN funding_source = '303' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at Institution' \n                WHEN funding_source = '401' THEN 'State-Funded Contract for College in High School Courses' \n                WHEN funding_source = '402' THEN 'Other State Funding Dual Enrollment Taught at High School' \n                WHEN funding_source = '403' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at High School' \n                WHEN funding_source = '801' THEN 'Other State Funds' \n                WHEN funding_source = '901' THEN 'No State Funds' ELSE 'Error' END funding_source_desc\n            ,CASE   WHEN crs.course_level = 2 THEN 10 --Graduate\n                    ELSE 15 END AS fte_term_rate\n            ,CASE   WHEN R.institution IN ('C050' --  'Eastern Semesterly'\n                                        ,'4705' --'Washington State University'\n                                        )THEN 2\n                    ELSE 3 END AS fte_annual_rate\n            ,SUM(R.credit_hours_attempted) AS credit_hours_attempted \n        FROM  S \n            INNER JOIN  R\n                ON S.index =R.index\n                    AND S.academic_year = R.academic_year\n                    AND S.term = R.term\n                    AND S.institution = R.institution\n                    AND S.campus = R.campus\n                    AND S.collection= R.collection\n            INNER JOIN  CRS \n                ON R.academic_year = CRS.academic_year\n                    AND R.term = CRS.term \n                    AND R.institution = CRS.institution \n                    AND R.campus =  CRS.campus \n                    AND R.collection = CRS.collection \n                    AND R.course = CRS.course \n                    AND R.\"section\" = CRS.\"section\" \n    WHERE R.collection =2\n            AND R.academic_year&gt;=200910\n    GROUP BY S.academic_year\n            ,S.term \n            ,S.index\n            ,S.institution\n            ,S.campus\n            ,R.funding_source\n            ,CASE WHEN funding_source = '100' THEN 'State Funds Appropriated to Institution Providing Course' \n                WHEN funding_source = '201' THEN 'State-Funded Contract with SBCTC for EWU & Clark College Partnership' \n                WHEN funding_source = '203' THEN 'State-Funded Contract with SBCTC for CWU & Edmonds Community College Partnership' \n                WHEN funding_source = '204' THEN 'State-Funded Contract with SBCTC for CWU & Pierce College Partnership' \n                WHEN funding_source = '205' THEN 'State-Funded Contract with WSU for CWU & U Center of N Puget Sound Partnership' \n                WHEN funding_source = '206' THEN 'State-Funded Contract with WSU for TESC & U Center of N Puget Sound Partnership' \n                WHEN funding_source = '207' THEN 'State-Funded Contract with WSU for WWU & U Center of N Puget Sound Partnership'\n                WHEN funding_source = '208' THEN 'State-Funded Contract with WSU for UW-Bothell & U Center of N Puget Sound Partnership' \n                WHEN funding_source = '209' THEN 'State-Funded Contract with SBCTC for WSU & Olympic College Partnership' \n                WHEN funding_source = '210' THEN 'State-Funded Contract with SBCTC for WWU & Olympic College Partnership' \n                WHEN funding_source = '211' THEN 'State-Funded Contract with SBCTC for WWU & Peninsula College Partnership' \n                WHEN funding_source = '301' THEN 'State-Funded Contract for Running Start Courses' \n                WHEN funding_source = '302' THEN 'Other State Funding Dual Enrollment Taught at Institution' \n                WHEN funding_source = '303' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at Institution' \n                WHEN funding_source = '401' THEN 'State-Funded Contract for College in High School Courses' \n                WHEN funding_source = '402' THEN 'Other State Funding Dual Enrollment Taught at High School' \n                WHEN funding_source = '403' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at High School' \n                WHEN funding_source = '801' THEN 'Other State Funds' \n                WHEN funding_source = '901' THEN 'No State Funds' ELSE 'Error' END \n            ,CASE   WHEN crs.course_level = 2 THEN 10 --Graduate\n                    ELSE 15 END \n            ,CASE   WHEN R.institution IN ('C050' --  'Eastern Semesterly'\n                                        ,'4705' --'Washington State University'\n                                        )THEN 2\n                    ELSE 3 END) QRY\nGROUP BY term\n        ,academic_year\n        ,fte_term_rate\n        ,fte_annual_rate\n        ,funding_source\n        ,funding_source_desc) T\nGROUP BY academic_year\n    ,funding_source\n        ,funding_source_desc\n\nUNION ALL\nSELECT 'SBCTC' AS system_source\n        ,'Public two-year institutions' AS sector       \n        ,academic_year\n        ,FUND_SOURCE_ENROLLMENT \n        ,CASE WHEN FUND_SOURCE_ENROLLMENT = 'S' THEN 'State-supported'\n                WHEN FUND_SOURCE_ENROLLMENT = 'C' THEN 'Contract funded'\n                WHEN  FUND_SOURCE_ENROLLMENT = 'U' THEN 'Student Funded' \n                WHEN FUND_SOURCE_ENROLLMENT = 'W' THEN 'Waiver student' \n                WHEN FUND_SOURCE_ENROLLMENT = 'O' THEN 'Errors'\n                ELSE 'ERROR' END AS FUND_SOURCE_ENROLLMENT_DESC\n        ,(FTE/3) AS annual_FTE\nFROM (\nSELECT  CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) AS academic_year --Formated year\n        ,FUND_SOURCE_ENROLLMENT\n\n            ,SUM(CAST(FTE AS DECIMAL (18,3))) AS FTE\nFROM S\n    /*display_year provides common display*/\n    INNER JOIN (SELECT DISTINCT YEAR\n                        ,display_year\n                    FROM TD) T\n    ON S.YEAR = T.YEAR \nGROUP BY T.display_year \n        ,FUND_SOURCE_ENROLLMENT)T\nWHERE academic_year&gt;=200910",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Section Enrollment Funding Source</span>"
+    ]
+  },
+  {
+    "objectID": "course_section_enrollment_funding_source.html#change-log",
+    "href": "course_section_enrollment_funding_source.html#change-log",
+    "title": "3  Course Section Enrollment Funding Source",
+    "section": "3.4 Change log",
+    "text": "3.4 Change log\n\n\n\nChange Date\nDescription\n\n\n\n\n5/27/2026\nInitial publication",
+    "crumbs": [
+      "Postsecondary Enrollment Measures",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Section Enrollment Funding Source</span>"
+    ]
+  },
+  {
+    "objectID": "cost_of_attendance.html",
+    "href": "cost_of_attendance.html",
+    "title": "4  Published In-State, On Campus Cost of Attendance",
+    "section": "",
+    "text": "4.1 Recommended Usage\nThe in-state, on campus, cost of attendance is the official amount of tuition and fees, food and housing, books, course materials, equipment, and other expenses a full-time, first-time degree/certificate-seeking student should expect to pay to attend an institution for an academic year.\nData are reported annually to the Department of Education through the Integrated Postsecondary Data System (IPEDS). Institutions also report cost of attendance for out-of-state students and common living arrangements off-campus. Costs reported to IPEDS by the institution are those amounts used by the financial aid office to determine a student’s financial need for the academic year.\nCost of attendance is not the same as the average net price. Average net price is the average yearly price actually charged to first-time, full-time undergraduate students receiving student aid after deducting such aid.",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Published In-State, On Campus Cost of Attendance</span>"
+    ]
+  },
+  {
+    "objectID": "cost_of_attendance.html#recommended-usage",
+    "href": "cost_of_attendance.html#recommended-usage",
+    "title": "4  Published In-State, On Campus Cost of Attendance",
+    "section": "",
+    "text": "Most common uses\n\nCompare expected costs of attendance across institutions\nObserve year-over-year changes in tuition, fees, and other cost components.\n\n\n\nWhat to know when using this measure\n\nCost of attendance is an estimate of expected cost for full-time, first-time in college students living on campus.\nThe cost of attendance measures are used to set financial aid need.\nThe actual cost attendance differs for each student depending on my factors like financial aid awards, living arrangements, credits enrolled, or on-campus meal plans.\nAverage net price data that accounts for the cost of attendance after all subtracting federal, state, institutional, and private grants and scholarships provides a more accurate of actual costs of attendance and may differ from the published cost of attendance for each institution.\n\n\n\nRelated fields\n\nCost of attendance is used to calculate average net price. See [average net price].",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Published In-State, On Campus Cost of Attendance</span>"
+    ]
+  },
+  {
+    "objectID": "cost_of_attendance.html#links",
+    "href": "cost_of_attendance.html#links",
+    "title": "4  Published In-State, On Campus Cost of Attendance",
+    "section": "4.2 Links",
+    "text": "4.2 Links",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Published In-State, On Campus Cost of Attendance</span>"
+    ]
+  },
+  {
+    "objectID": "cost_of_attendance.html#definitions",
+    "href": "cost_of_attendance.html#definitions",
+    "title": "4  Published In-State, On Campus Cost of Attendance",
+    "section": "4.3 Definitions",
+    "text": "4.3 Definitions\n\nOperational Definition\nData originates from the Integrated Post-Secondary Education Data System (IPEDS). Costs reported to IPEDS by the institution are those amounts used by the financial aid office to determine a student’s financial need for the academic year, which is typically nine months.\nThe in-state tuition costs reported by the institutions applies to all students who meet the Washington’s residency requirements.\nOn campus housing costs reported by the institutions applies to all students living in any housing facility that is owned or controlled by the educational institution. On campus housing rates may differ from the published amount depending on the selected living arrangement and location. Institutions provide IPEDS with the typical or average amount a first-time-in-college entering freshman pay for housing.\nFull-time enrollment is typically between 12 to 20 quarterly credit.\nAdditional allowable costs included in the cost of attendance files include:\n\nTuition and fees\nFood and housing\nBooks, materials, supplies, and equipment, which may include the rental or purchase of a personal computer\nTransportation, which may include, but is not limited to, vehicle maintenance and/or travel costs between campus, residences, and the student’s place of work\nMiscellaneous expenses, which may include other costs and allowances under the law and/or as determined by the institution for a student attending at least half-time such as an allowance for:\n\nDependent care; Study abroad expenses\nDisability-related expenses\nCooperative education costs\nProfessional licensure, certification, or first professional credential costs\nFederal student loan fees\n\n\nOther restrictions and limitations may apply to the cost components and allowances, especially for less-than-full-time, correspondence, and incarcerated students.\nReported IPEDS Data appears in the:\n\nCollege Navigator\nCollege Affordability and Transparency Center\nCollege Scorecard\n\n\n\nField glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nIPEDS: Cost Survey\n\n\nchg2ay3\nIPEDS\nCost of tuition and fees for full-time, first-time degree/certificate-seeking undergraduate students\n\n\nINSTNM\nIPEDS\nInstitution (entity) name\n\n\nchg4ay3\nIPEDS\nBooks and supplies cost\n\n\nchg5ay3\nIPEDS\nOn campus, food and housing\n\n\nchg6ay3\nIPEDS\nOn campus, other expenses\n\n\nCINSON\nIPEDS\nDerived cost of attendance for full-time, first-time degree/certificate seeking in-state undergraduate students living on campus. It includes in-state tuition and fees, books and supplies, on campus food and housing, and other on campus expenses. cinson=chg2ay3+chg4ay3+chg5ay3+chg6ay3\n\n\nIPEDS: Derived\n\n\nACADEMIC_YEAR\nIPEDS\nAcademic year represented\n\n\n\n\n\n\n\nTechnical Definition\nExtracted from the IPEDS data system 10/9/2026.",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Published In-State, On Campus Cost of Attendance</span>"
+    ]
+  },
+  {
+    "objectID": "cost_of_attendance.html#change-log",
+    "href": "cost_of_attendance.html#change-log",
+    "title": "4  Published In-State, On Campus Cost of Attendance",
+    "section": "4.4 Change log",
+    "text": "4.4 Change log\n\n\n\nChange Date\nDescription\n\n\n\n\n5/8/2026\nInitial publication\n\n\n10/7/2026\nFormat updates",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Published In-State, On Campus Cost of Attendance</span>"
+    ]
+  },
+  {
+    "objectID": "debt_at_accumulated_at_institution.html",
+    "href": "debt_at_accumulated_at_institution.html",
+    "title": "5  Median Federal Loan Debt Accumulated at an Institution",
+    "section": "",
+    "text": "5.1 Recommended uses\nThe median federal loan debt accumulated at an institution includes median debt calculations for all undergraduate students who borrowed while enrolled at each institution, and have separated from that institution. Separation includes students who graduate or withdraw from an institution within a fiscal year.\nThe population includes only undergraduate borrowers of federal loans and only loans that originated at each institution. The debt measure does not include the cumulative debt from every prior institution a student attends. Non-federal loans and federal loans not made to students (e.g., Parent PLUS loan) are excluded in this value.\nThe median debt after graduation by institution originates from the National Student Loan Data System (NSLDS). The NSLDS is U.S. Department of Education’s central database for student aid.\nData extracted from the U.S. Department of Education’s College Scorecard.\nNote that the cohort described by the median total federal student loan debt after graduation differs from the cohort described by the “students receiving federal loans” metric in the College Scorecard.\nThis variable uses a two year pooled fiscal year cohort\nThis metric should be interpreted as the typical debt level for attending this school alone, not necessarily the total debt to obtain a credential.\nThese data are available for all borrowers at the institution, as well as disaggregated by completion or withdrawn stats, FAFSA family income, dependent status, Pell recipient status, gender, and first-generation-in-college status.",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Median Federal Loan Debt Accumulated at an Institution</span>"
+    ]
+  },
+  {
+    "objectID": "debt_at_accumulated_at_institution.html#recommended-uses",
+    "href": "debt_at_accumulated_at_institution.html#recommended-uses",
+    "title": "5  Median Federal Loan Debt Accumulated at an Institution",
+    "section": "",
+    "text": "Most common uses\n\nProvide an estimate of the typical loan amounts for students who exclusively attend a single institution.\nProvide estimates of the typical loan amount by student family income as reported on the Free Application for Federal Financial Aid (FAFSA).\nTrends in these data indicate if typically borrowing is growing or declining and how borrowing rates compare to other institutions.\n\n\n\nWhat to know when using this measure\n\nAll dollar values are nominal values and not adjusted for inflation.\nThe debt measure only includes loans that originate at each institution and does not include cumulative debt from any prior institution attended.\nThe measure excludes non-federal loans and loans not made to students (e.g., Parent PLUS loan).\nThe measure uses a two year pooled fiscal year cohort.\nThese data are available for all borrowers at the institution, as well as disaggregated by completion or withdrawn status, FAFSA family income, dependent status, Pell recipient status, gender, and first-generation-in-college status.\nInstitutions with high transfer-out rates before completion may exhibit a lower median debt level. This lower debt level may reflect the lack of time a typical student spends at an institution.\n\n\n\nRelated fields\n\nThe Department of Education reports median debt for students who have completed a credential by institution on the public College Scorecard website. The variable name in the College Scorecard data is GRAD_DEBT_MDN",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Median Federal Loan Debt Accumulated at an Institution</span>"
+    ]
+  },
+  {
+    "objectID": "debt_at_accumulated_at_institution.html#links",
+    "href": "debt_at_accumulated_at_institution.html#links",
+    "title": "5  Median Federal Loan Debt Accumulated at an Institution",
+    "section": "5.2 Links",
+    "text": "5.2 Links\nSearch colleges at the College Scorecard\nFor more detail on the collect of College Scorecard data see Technical documentation",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Median Federal Loan Debt Accumulated at an Institution</span>"
+    ]
+  },
+  {
+    "objectID": "debt_at_accumulated_at_institution.html#definitions",
+    "href": "debt_at_accumulated_at_institution.html#definitions",
+    "title": "5  Median Federal Loan Debt Accumulated at an Institution",
+    "section": "5.3 Definitions",
+    "text": "5.3 Definitions\n\nOperational Definition\nThis is the median loan debt accumulated at the institution by all student borrowers of federal loans who separate (i.e., either graduate or withdraw) in a given fiscal year, measured at the point of separation.\nThe measure represents the sum of all undergraduate federal loans over students’ college education at the institution for which the median debt is reported for. For example, if a student receives a federal loan for $2,000 for each of eight semesters at one institution, their cumulative debt is recorded as $16,000 for that institution.\nAdditionally, this measure can be placed in context by looking at the borrowing rate of students at the institution (FTFTPCTFLOAN); at institutions where few students borrow, the numbers may represent data outliers.\nData are produced for rolling two-year pooled cohorts. For these variables, years refer to fiscal years (e.g., fiscal year 2018 begins on October 1, 2017, and ends September 30, 2018).\nCumulative loan debt data are also provided by field of study; more information on the field of study data is available in the College Scorecard technical documentation for the field of study data files.\n\n\nField Glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nCollege Scorecard - NSLDS: Merged file\n\n\nloan_principal\nDEBT_MDN: DEBT_MDN\nThe median original amount of the loan principal upon entering repayment\n\n\nmedian_debt.income.0_30000\nLO_INC_DEBT_MDN: LO_INC_DEBT_MDN\nThe median debt for students with family income between $0-$30,000\n\n\nmedian_debt.income.30001_75000\nMD_INC_DEBT_MDN: MD_INC_DEBT_MDN\nThe median debt for students with family income between $30,001-$75,000\n\n\nmedian_debt.income.greater_than_75000\nHI_INC_DEBT_MDN: HI_INC_DEBT_MDN\nThe median debt for students with family income $75,001+\n\n\nmedian_debt.number.overall\nDEBT_N: DEBT_N\nThe number of students in the median debt cohort\n\n\nmedian_debt.number.income.0_30000\nLO_INC_DEBT_N: LO_INC_DEBT_N\nThe number of students in the median debt low-income (less than or equal to $30,000 in nominal family income) students cohort\n\n\nmedian_debt.number.income.30001_75000\nMD_INC_DEBT_N: MD_INC_DEBT_N\nThe number of students in the median debt middle-income (between $30,000 and $75,000 in nominal family income) students cohort\n\n\nmedian_debt.number.income.greater_than_75000\nHI_INC_DEBT_N: HI_INC_DEBT_N\nThe number of students in the median debt high-income (above $75,000 in nominal family income) students cohort\n\n\nfiscal_year.cohort\nfiscal_year: fiscal_year\nPooled fiscal year of seperation from institution\n\n\nCollege Scorecard - School: Merged file\n\n\nid\nUNITID: UNITID\nUnit ID for institution\n\n\nname\nINSTNM: INSTNM\nInstitution name\n\n\n\n\n\n\n\nTechnical Definition\nMethodology for calculating median debt accumulated changed in the 2017-18 merged College Scorecard file. Prior to 2017-18 release, the median accumulated debt figures included PLUS loans (federal loans to parents of undergraduate students).Starting with the 2017-18 data file, any undergraduate loans dispersed to students post-separation from the institution is now included.\nAdditionally, the College Scorecard expanded the methodology for determining the completion status of the student. Starting with the merged 2017-18 data file now includes student who had completed an undergraduate degree at any time prior to the separation event or subsequently received a graduate-level are now counted in the completer category.\nAll dollar values are nominal values and not adjusted for inflation.\nData are produced for rolling two-year pooled cohorts. For these variables, years refer to award years (e.g., award year 2017-18 begins on July 1, 2017, and ends June 30, 2018).\nData are reported at the individual level to the National Student Loan Data System (NSLDS), which is used to distribute federal aid, and published at the aggregate institutional level. While some institutions report these data at the campus level (8-digit OPE ID), data produced for this site are rolled up to the institution level (6-digit OPE ID). In these cases, IPEDS institutions sharing a common 6-digit OPEID are all assigned the median outcome for students across all branches of the institution for NSLDS or tax-data derived measures.\nAll NSLDS elements are protected for privacy purposes; those data that do not meet reporting standards are shown as “PS”, meaning “Privacy Suppressed”. NSLDS elements are subject to suppression when cell sizes do not meet privacy standards.",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Median Federal Loan Debt Accumulated at an Institution</span>"
+    ]
+  },
+  {
+    "objectID": "debt_at_accumulated_at_institution.html#change-log",
+    "href": "debt_at_accumulated_at_institution.html#change-log",
+    "title": "5  Median Federal Loan Debt Accumulated at an Institution",
+    "section": "5.4 Change Log",
+    "text": "5.4 Change Log\n\n\n\nChange Date\nDescription\n\n\n\n\n9/09/2026\nInitial publication",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Median Federal Loan Debt Accumulated at an Institution</span>"
+    ]
+  },
+  {
+    "objectID": "net_price.html",
+    "href": "net_price.html",
+    "title": "6  Average Net Price",
+    "section": "",
+    "text": "6.1 Recommended uses\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates who were awarded any title IV federal student aid. Title IV federal student aid, includes federal grants or federal student loans.\nAverage net price is the total cost of attendance minus the average amount of federal, state or local or institutional grant or scholarship aid. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average room and board and other expenses.\nNominal amount reported. Net price not adjusted for inflation.",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Average Net Price</span>"
+    ]
+  },
+  {
+    "objectID": "net_price.html#recommended-uses",
+    "href": "net_price.html#recommended-uses",
+    "title": "6  Average Net Price",
+    "section": "",
+    "text": "Most common uses\n\nView the trends in average net price paid over time and across institutions.\nView trends in average net price by different student-family income level.\n\n\n\nWhat to know when using this measure\n\nAll dollar values are nominal values and not adjusted for inflation.\nThe average net price reported only includes students who received any federal title IV aid. This includes federal need-based grants and need-based loans.\nStudents must complete the Free Application for Federal Aid (FAFSA) to be eligible for title IV aid.\nAverage net price is calculated using total cost of attendance and the total federal, state, local government, and institutional aid awarded to a student.\nThe total cost of attendance is the sum of published tuition and required fees, books, supplies, and a weighted average of food, housing, and other expenses.\nAverage net price is an estimate of what students pay to attend an institution. Actual cost of attendance may vary by student.\nPrior to the 2021/22 academic year, institutions reported the average net price for Title IV aid recipients only by income level. Reported IPEDS data does not contain the average net price for all recipients prior to the data reported in the 2021/22 academic year.\n\n\n\nRelated fields\n\nThe published in-state, on campus cost of attendance is used to calculate average net price. See [cost_of_attendance].",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Average Net Price</span>"
+    ]
+  },
+  {
+    "objectID": "net_price.html#links",
+    "href": "net_price.html#links",
+    "title": "6  Average Net Price",
+    "section": "6.2 Links",
+    "text": "6.2 Links\n\nERDC publishes the average net price for four-year institutions as part of the Public Four Year Finance Dashboard",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Average Net Price</span>"
+    ]
+  },
+  {
+    "objectID": "net_price.html#definitions",
+    "href": "net_price.html#definitions",
+    "title": "6  Average Net Price",
+    "section": "6.3 Definitions",
+    "text": "6.3 Definitions\n\nOperational Definition\nAverage net price is generated by subtracting the average amount of federal, state or local government, or institutional grant and scholarship aid from the total cost of attendance. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average food and housing and other expenses.\nThe weighted average for food and housing and other expenses is generated as follows:\n(amount for on-campus food, housing and other expenses * # of students living on-campus. + amount for off-campus (with family) food, housing and other expenses * # of students living off-campus with family + amount for off-campus (not with family) food, housing and other expenses * # of students living off-campus not with family) divided by the total # of students.\nStudents whose living arrangements are unknown are excluded from the calculation. For some institutions the # of students by living arrangement will be known, but dollar amounts will not be known. In this case the # of students with no corresponding dollar amount will be excluded from the denominator.\nApplicable to public institutions with standard calendar systems (semester, quarter, trimester, 4-1-4) that report financial aid data for students enrolled for the FALL and awarded aid anytime during the full aid year.\nFull-time, first-time degree/certificate-seeking undergraduates - A student enrolled in a 4- or 5-year bachelor’s degree program, an associate’s degree program, or a vocational or technical program below the baccalaureate level, who has no prior postsecondary experience, and is enrolled for 12 or more semester credits, or 12 or more quarter credits, or 24 or more clock hours a week each term.\nIn-state tuition is the tuition charged by institutions to those students who meet the state’s or institution’s residency requirements. In-district tuition is the tuition charged by the institution to those students residing in the locality in which they attend school and may be a lower rate than in-state tuition if offered by the institution.”\n\n\nField Glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nIPEDS: Cost Survey\n\n\nINSTNM\nINSTNM\nInstitution (entity) name\n\n\nAverage net price (income 0-30,000)-students awarded Title IV federal financial aid\nNPIS412\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (0-30,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.\n\n\nAverage net price (income 30,001-48,000)-students awarded Title IV federal financial aid\nNPIS422\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (30,001-48,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.\n\n\nAverage net price (income 48,001-75,000)-students awarded Title IV federal financial aid\nNPIS432\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (48,001-75,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.\n\n\nAverage net price (income 75,001-110,000)-students awarded Title IV federal financial aid\nNPIS442\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (75,001-110,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.\n\n\nAverage net price (income over 110,000)-students awarded Title IV federal financial aid\nNPIS452\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (110,001 or more). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.\n\n\nAverage net price - all students awarded Title IV federal financial aid\nNPIS42\nAverage net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - all income levels. Title IV federal student aid, includes federal grants or federal student loans. Average net price is generated by subtracting the average amount of federal, state or local government, or institutional grant and scholarship aid from the total cost of attendance. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average food and housing and other expenses. The weighted average for food and housing and other expenses is generated as follows: (amount for on-campus food, housing and other expenses * # of students living on-campus. + amount for off-campus (with family) food, housing and other expenses * # of students living off-campus with family + amount for off-campus (not with family) food, housing and other expenses * # of students living off-campus not with family) divided by the total # of students. Students whose living arrangements are unknown are excluded from the calculation. For some institutions the # of students by living arrangement will be known, but dollar amounts will not be known. In this case the # of students with no corresponding dollar amount will be excluded from the denominator. Applicable to public institutions with standard calendar systems (semester, quarter, trimester, 4-1-4) that report financial aid data for students enrolled for the FALL and awarded aid anytime during the full aid year. Full-time, first-time degree/certificate-seeking undergraduates - A student enrolled in a 4- or 5-year bachelor's degree program, an associate's degree program, or a vocational or technical program below the baccalaureate level, who has no prior postsecondary experience, and is enrolled for 12 or more semester credits, or 12 or more quarter credits, or 24 or more clock hours a week each term. In-state tuition is the tuition charged by institutions to those students who meet the state's or institution's residency requirements. In-district tuition is the tuition charged by the institution to those students residing in the locality in which they attend school and may be a lower rate than in-state tuition if offered by the institution. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.\n\n\nIPEDS: Derived\n\n\nIPEDS academic year\nACADEMIC_YEAR\nAcademic year represented\n\n\n\n\n\n\n\nTechnical Definition\nExtracted from the IPEDS data system 10/16/2026.",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Average Net Price</span>"
+    ]
+  },
+  {
+    "objectID": "net_price.html#change-log",
+    "href": "net_price.html#change-log",
+    "title": "6  Average Net Price",
+    "section": "6.4 Change Log",
+    "text": "6.4 Change Log\n\n\n\nChange Date\nDescription\n\n\n\n\n10/20/2026\nInitial publication",
+    "crumbs": [
+      "Postsecondary Institutional Measures",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Average Net Price</span>"
+    ]
+  },
+  {
+    "objectID": "wa_state_residency_status.html",
+    "href": "wa_state_residency_status.html",
+    "title": "7  Washington State Residency Status",
+    "section": "",
+    "text": "7.1 Recommended Uses\nThe Washington State Residency Status indicates if a student is a resident of the state of Washington. Washington State residents are eligible to receive in-state tuition rates at Washington public institutions.\nNon-Washington state residents may receive tuition and fee exemptions that make those students eligible for in-state tuition rates.",
+    "crumbs": [
+      "Postsecondary Student Characteristics",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Washington State Residency Status</span>"
+    ]
+  },
+  {
+    "objectID": "wa_state_residency_status.html#recommended-uses",
+    "href": "wa_state_residency_status.html#recommended-uses",
+    "title": "7  Washington State Residency Status",
+    "section": "",
+    "text": "Most common uses\n\nProvide counts of Washington state residents enrolled at postsecondary institutions.\n\n\n\nWhat to know when using this measure\n\nTo estimate the number of students who pay in-state tuition rates, ERDC recommends including both Washington residents and any student receiving a tuition fee exemption.\nOnly public four-year institution provided data for fee-exempt status.\nSome institutions may be submitting ‘999’ (‘Unknown’, previously ‘Other’) values for all students to protect student privacy in alignment with the Keep Washington Working Act\nA full detail of the the different tuition fee types reported to ERDC is available in the PCHEES Submission Guide under Student Tuition Fee Type and Student Non-Resident Tuition Fee Exemption.\n\n\n\nRelated fields\n\nResidency status is commonly reported by both headcount and full-time-equivalency. See [annual_enrollment_headcount] and [annual_FTE].\nUse Student Tution Fee Type and Student Non-Resident Tuition Fee Exemption fields to identify all students paying in-state tuition. See the PCHEES Submission Guide.",
+    "crumbs": [
+      "Postsecondary Student Characteristics",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Washington State Residency Status</span>"
+    ]
+  },
+  {
+    "objectID": "wa_state_residency_status.html#links",
+    "href": "wa_state_residency_status.html#links",
+    "title": "7  Washington State Residency Status",
+    "section": "7.2 Links",
+    "text": "7.2 Links",
+    "crumbs": [
+      "Postsecondary Student Characteristics",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Washington State Residency Status</span>"
+    ]
+  },
+  {
+    "objectID": "wa_state_residency_status.html#definitions",
+    "href": "wa_state_residency_status.html#definitions",
+    "title": "7  Washington State Residency Status",
+    "section": "7.3 Definitions",
+    "text": "7.3 Definitions\n\nOperational Definitions\nThe residency status field includes resident, non-resident, and unknown residency status. Unknown residency status is not equivalent to non-resident. Unknown residency status is not counted as non-resident in most applications. ERDC typically reports residency status by enrollment headcount . ERDC reports residency status by full-time-equivalancy when reporting enrollment by funding source to, for example, calculate enrollment by state-funded courses.\n\n\nField Glossary\n\n\n\nField name, source reference & definition by data system & table\n\n\n\n\n\n\n\n\n\nPCHEES: Registration\n\n\nacademic_year\nPCH-E0010: Enrollment Year\nThe academic year to which a collection file’s reporting term belongs, a 12 month period extending from the beginning of summer term of one calendar year to the end of spring term of the next calendar year\n\n\ncollection\nSystem variable\nIndicator for day 10 or final collection\n\n\ncredit_hours_attempted\nPCH-E0880: Course Section Credit Hours Attempted\nCredit hours attempted by a student in a (registration for a) course section offered by a reporting institution\n\n\nstudent_institution\nPCH-E0310: Student ID (Institution)\nUnique student identification code maintained at a reporting institution.\n\n\nPCHEES: Student\n\n\nWA_residency_status\nPCH-E0430: Student WA Residency Status\nA 1-alpha character code indicating whether a student is a resident of the state of Washington as defined in RCW 28B.15.012.\n\n\nSBCTC: Student\n\n\nDW_KEY\nDW_KEY\nThe SBCTC Data Warehouse system-wide unique identifier assigned to each student. This field is used to track students longitudinally across all colleges. This field is used across all student related tables in the Data Warehouse and is not college specific.\n\n\nMIS_STAT\nMIS_STAT\nA one-digit field used to distinguish whether or not a student is eligible to be counted for state funding.\n\n\nFUND_SOURCE_PRIORITY_CATEGORY\nFUND_SOURCE_PRIORITY_CATEGORY\nA one-character code that collapses the prioritized FUND_SOURCE_PRIORITY field into 3 categories of funding: State, Contract and MIS-STU-D.\n\n\nDQ_year\nYEAR\nA three-character field identifying the academic year. The academic year begins with summer quarter and ends with spring quarter.\n\n\nRESIDENT_STATUS\nRESIDENT_STATUS\nA one-digit code indicating the residency status of the MIS-STU-D. This is a required data element for State funding.\n\n\n\n\n\n\n\nTechnical Definition\n\nSELECT system_source\n        ,sector\n        ,academic_year\n        ,CASE WHEN WA_residency_status IN('R','1') THEN 'WA resident'\n                WHEN WA_residency_status IN ('N','2') THEN 'Non-WA resident'\n                WHEN WA_residency_status IN ('9','3') THEN 'Unknown residency'\n                ELSE 'Error' end AS WA_state_residency_status \n        ,headcount\nFROM (SELECT    'PCHEES' AS system_source\n                ,'Public four-year institutions' AS sector      \n                ,S.academic_year\n                ,S.WA_residency_status\n                ,COUNT(DISTINCT S.index) AS headcount\n            FROM S\n                INNER JOIN  R\n                    ON S.index = R.index\n                        AND S.academic_year = R.academic_year\n                        AND S.term = R.term\n                        AND S.institution = R.institution\n                        AND S.campus = R.campus\n                        AND S.collection = R.collection\n                        AND R.credit_hours_attempted&gt;0\n        WHERE S.collection =2\n                AND S.academic_year&gt;=200910\n        GROUP BY S.academic_year\n                ,S.WA_residency_status\n  UNION ALL\n    SELECT 'SBCTC' AS system_source\n            ,'Public two-year institutions' AS sector   \n            ,CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) AS academic_year --Formated year\n            ,S.RESIDENT_STATUS \n            ,COUNT(DISTINCT index)\n      FROM  S\n    /*display_year provides common display*/\n    INNER JOIN (SELECT DISTINCT YEAR\n                        ,display_year\n                    FROM TD) T\n    ON S.YEAR = T.YEAR \nWHERE CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2)&gt;=200910\n    AND S.MIS_STAT &lt;&gt;0\n    AND S.FUND_SOURCE_PRIORITY_CATEGORY IS NOT NULL\nGROUP BY CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) --Formated year\n        ,RESIDENT_STATUS\n) U\nORDER BY sector     \n            ,academic_year",
+    "crumbs": [
+      "Postsecondary Student Characteristics",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Washington State Residency Status</span>"
+    ]
+  },
+  {
+    "objectID": "wa_state_residency_status.html#change-log",
+    "href": "wa_state_residency_status.html#change-log",
+    "title": "7  Washington State Residency Status",
+    "section": "7.4 Change log",
+    "text": "7.4 Change log\n\n\n\nChange Date\nDescription\n\n\n\n\n5/27/2026\nInitial publication",
+    "crumbs": [
+      "Postsecondary Student Characteristics",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Washington State Residency Status</span>"
+    ]
+  }
+]

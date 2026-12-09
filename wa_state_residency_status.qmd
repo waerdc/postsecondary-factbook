@@ -1,0 +1,191 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+library(webshot)
+```
+
+```{r definitions}
+#| echo: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx"
+                              ,sheet = "POC_definitions")%>%
+  filter(wa_residency_status==1)
+```
+
+```{r data}
+#| include: false
+POC_data <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet="wa_residency_status")
+
+```
+
+# Washington State Residency Status
+
+The Washington State Residency Status indicates if a student is a resident of the state of Washington. Washington State residents are eligible to receive in-state tuition rates at Washington public institutions.
+
+Non-Washington state residents may receive tuition and fee exemptions that make those students eligible for in-state tuition rates.
+
+```{r data_table}
+#| echo: false
+caption_text <- paste("WA Residency Headcount Enrollment by Sector")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+disclaimer <-paste("Data for most recent academic may be incomplete")
+
+POC_data%>%
+  arrange(academic_year)%>%
+  mutate(headcount=comma(headcount))%>%
+  pivot_wider(names_from = academic_year
+              ,values_from = headcount)%>%
+  dplyr::select(-system_source)%>%
+  arrange(sector
+          ,desc(WA_state_residency_status))%>%
+datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+   htmltools::tags$em(last_updated),
+    htmltools::tags$br(),
+    htmltools::tags$small(disclaimer)
+         # ,cat(caption_text)
+)
+    ,rownames= FALSE
+    ,escape = FALSE,  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+               ,searching = FALSE)
+               )
+    
+
+
+```
+
+## Recommended Uses
+
+### Most common uses
+
+- Provide counts of Washington state residents enrolled at postsecondary institutions.
+
+### What to know when using this measure
+
+- To estimate the number of students who pay in-state tuition rates, ERDC recommends including both Washington residents and any student receiving a tuition fee exemption.
+
+- Only public four-year institution provided data for fee-exempt status.
+
+- Some institutions may be submitting ‘999’ (‘Unknown’, previously ‘Other’) values for all students to protect student privacy in alignment with the [Keep Washington Working Act](https://lawfilesext.leg.wa.gov/biennium/2019-20/Pdf/Bills/Session%20Laws/Senate/5497-S2.SL.pdf)
+
+- A full detail of the the different tuition fee types reported to ERDC is available in the [PCHEES Submission Guide](https://erdc.wa.gov/sites/default/files/2024-09/PCHEES_Data_Submission_Guide.pdf) under Student Tuition Fee Type and Student Non-Resident Tuition Fee Exemption.
+
+### Related fields
+
+- Residency status is commonly reported by both headcount and full-time-equivalency. See *\[annual_enrollment_headcount\]* and *\[annual_FTE\]*.
+
+- Use Student Tution Fee Type and Student Non-Resident Tuition Fee Exemption fields to identify all students paying in-state tuition. See the [PCHEES Submission Guide](https://erdc.wa.gov/sites/default/files/2024-09/PCHEES_Data_Submission_Guide.pdf).
+
+## Links
+
+## Definitions
+
+### Operational Definitions
+
+The residency status field includes resident, non-resident, and unknown residency status. Unknown residency status is not equivalent to non-resident. Unknown residency status is not counted as non-resident in most applications. ERDC typically reports residency status by enrollment headcount . ERDC reports residency status by full-time-equivalancy when reporting enrollment by funding source to, for example, calculate enrollment by state-funded courses.
+
+### Field Glossary
+
+```{r field_glossary}
+#| echo: false
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  # select(-system_source_table
+  #        ,-system_source
+  #        ,-`source table`
+  #        ,-`system name`)%>%
+  dplyr::select(source_field
+         ,system_reference
+         ,definition
+)%>%
+
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+### Technical Definition
+
+```{sql}
+--| eval: false
+SELECT system_source
+		,sector
+		,academic_year
+		,CASE WHEN WA_residency_status IN('R','1') THEN 'WA resident'
+				WHEN WA_residency_status IN ('N','2') THEN 'Non-WA resident'
+				WHEN WA_residency_status IN ('9','3') THEN 'Unknown residency'
+				ELSE 'Error' end AS WA_state_residency_status 
+		,headcount
+FROM (SELECT	'PCHEES' AS system_source
+          		,'Public four-year institutions' AS sector		
+          		,S.academic_year
+          		,S.WA_residency_status
+          		,COUNT(DISTINCT S.index) AS headcount
+      		FROM S
+      			INNER JOIN  R
+      				ON S.index = R.index
+      					AND S.academic_year = R.academic_year
+      					AND S.term = R.term
+      					AND S.institution = R.institution
+      					AND S.campus = R.campus
+      					AND S.collection = R.collection
+      					AND R.credit_hours_attempted>0
+      	WHERE S.collection =2
+      			AND S.academic_year>=200910
+      	GROUP BY S.academic_year
+      			,S.WA_residency_status
+  UNION ALL
+    SELECT 'SBCTC' AS system_source
+      		,'Public two-year institutions' AS sector	
+      		,CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) AS academic_year --Formated year
+      		,S.RESIDENT_STATUS 
+      		,COUNT(DISTINCT index)
+      FROM  S
+	/*display_year provides common display*/
+	INNER JOIN (SELECT DISTINCT YEAR
+						,display_year
+					FROM TD) T
+	ON S.YEAR = T.YEAR 
+WHERE CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2)>=200910
+	AND S.MIS_STAT <>0
+	AND S.FUND_SOURCE_PRIORITY_CATEGORY IS NOT NULL
+GROUP BY CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) --Formated year
+		,RESIDENT_STATUS
+) U
+ORDER BY sector		
+			,academic_year
+
+```
+
+## Change log
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 5/27/2026   | Initial publication |

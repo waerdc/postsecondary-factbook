@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Average Net Price – ERDC Postsecondary &amp; Workforce Factbook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./wa_state_residency_status.html" rel="next">
+<link href="./debt_at_accumulated_at_institution.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+
+<script src="site_libs/datatables-binding-0.34.0/datatables.js"></script>
+
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+
+<script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+
+<link href="site_libs/dt-ext-buttons-1.13.6/css/buttons.dataTables.min.css" rel="stylesheet">
+
+<script src="site_libs/dt-ext-buttons-1.13.6/js/dataTables.buttons.min.js"></script>
+
+<script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.html5.min.js"></script>
+
+<script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.colVis.min.js"></script>
+
+<script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.print.min.js"></script>
+
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cost_of_attendance.html">Postsecondary Institutional Measures</a></li><li class="breadcrumb-item"><a href="./net_price.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Average Net Price</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">ERDC Postsecondary &amp; Workforce Factbook</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Factbook Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Postsecondary Enrollment Measures</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annualized_FTE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Annual Full-Time Equivalent Enrollment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annualized_headcount.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Annual Headcount Enrollment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./course_section_enrollment_funding_source.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Course Section Enrollment Funding Source</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Postsecondary Institutional Measures</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cost_of_attendance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Published In-State, On Campus Cost of Attendance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./debt_at_accumulated_at_institution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Median Federal Loan Debt Accumulated at an Institution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./net_price.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Average Net Price</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Postsecondary Student Characteristics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wa_state_residency_status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Washington State Residency Status</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#recommended-uses" id="toc-recommended-uses" class="nav-link active" data-scroll-target="#recommended-uses"><span class="header-section-number">6.1</span> Recommended uses</a>
+  <ul class="collapse">
+  <li><a href="#most-common-uses" id="toc-most-common-uses" class="nav-link" data-scroll-target="#most-common-uses">Most common uses</a></li>
+  <li><a href="#what-to-know-when-using-this-measure" id="toc-what-to-know-when-using-this-measure" class="nav-link" data-scroll-target="#what-to-know-when-using-this-measure">What to know when using this measure</a></li>
+  <li><a href="#related-fields" id="toc-related-fields" class="nav-link" data-scroll-target="#related-fields">Related fields</a></li>
+  </ul></li>
+  <li><a href="#links" id="toc-links" class="nav-link" data-scroll-target="#links"><span class="header-section-number">6.2</span> Links</a></li>
+  <li><a href="#definitions" id="toc-definitions" class="nav-link" data-scroll-target="#definitions"><span class="header-section-number">6.3</span> Definitions</a>
+  <ul class="collapse">
+  <li><a href="#operational-definition" id="toc-operational-definition" class="nav-link" data-scroll-target="#operational-definition">Operational Definition</a></li>
+  <li><a href="#field-glossary" id="toc-field-glossary" class="nav-link" data-scroll-target="#field-glossary">Field Glossary</a></li>
+  <li><a href="#technical-definition" id="toc-technical-definition" class="nav-link" data-scroll-target="#technical-definition">Technical Definition</a></li>
+  </ul></li>
+  <li><a href="#change-log" id="toc-change-log" class="nav-link" data-scroll-target="#change-log"><span class="header-section-number">6.4</span> Change Log</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cost_of_attendance.html">Postsecondary Institutional Measures</a></li><li class="breadcrumb-item"><a href="./net_price.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Average Net Price</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Average Net Price</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Average net price for full-time, first-time degree/certificate-seeking undergraduates who were awarded any title IV federal student aid. Title IV federal student aid, includes federal grants or federal student loans.</p>
+<p>Average net price is the total cost of attendance minus the average amount of federal, state or local or institutional grant or scholarship aid. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average room and board and other expenses.</p>
+<p>Nominal amount reported. Net price not adjusted for inflation.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-adc07e14f19053aaf4bc" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-adc07e14f19053aaf4bc">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"caption":"<caption style=\"caption-side: top; text-align: left;\">\n  <strong>Average Net Price<\/strong>\n  <br/>\n  <em>Last updated -  December 08, 2026<\/em>\n  <br/>\n  <small>Total average net price for Title IV aid recipients not reported before 2021/22 academic year<\/small>\n<\/caption>","data":[["Bates Technical College","Bates Technical College","Bates Technical College","Bates Technical College","Bates Technical College","Bellevue College","Bellevue College","Bellevue College","Bellevue College","Bellevue College","Bellingham Technical College","Bellingham Technical College","Bellingham Technical College","Bellingham Technical College","Bellingham Technical College","Big Bend Community College","Big Bend Community College","Big Bend Community College","Big Bend Community College","Big Bend Community College","Cascadia College","Cascadia College","Cascadia College","Cascadia College","Cascadia College","Central Washington University","Central Washington University","Central Washington University","Central Washington University","Central Washington University","Centralia College","Centralia College","Centralia College","Centralia College","Centralia College","Clark College","Clark College","Clark College","Clark College","Clark College","Clover Park Technical College","Clover Park Technical College","Clover Park Technical College","Clover Park Technical College","Clover Park Technical College","Columbia Basin College","Columbia Basin College","Columbia Basin College","Columbia Basin College","Columbia Basin College","Eastern Washington University","Eastern Washington University","Eastern Washington University","Eastern Washington University","Eastern Washington University","Edmonds College","Edmonds College","Edmonds College","Edmonds College","Edmonds College","Everett Community College","Everett Community College","Everett Community College","Everett Community College","Everett Community College","Grays Harbor College","Grays Harbor College","Grays Harbor College","Grays Harbor College","Grays Harbor College","Green River College","Green River College","Green River College","Green River College","Green River College","Highline College","Highline College","Highline College","Highline College","Highline College","Lake Washington Institute of Technology","Lake Washington Institute of Technology","Lake Washington Institute of Technology","Lake Washington Institute of Technology","Lake Washington Institute of Technology","Lower Columbia College","Lower Columbia College","Lower Columbia College","Lower Columbia College","Lower Columbia College","North Seattle College","North Seattle College","North Seattle College","North Seattle College","North Seattle College","Olympic College","Olympic College","Olympic College","Olympic College","Olympic College","Peninsula College","Peninsula College","Peninsula College","Peninsula College","Peninsula College","Pierce College District","Pierce College District","Pierce College District","Pierce College District","Pierce College District","Renton Technical College","Renton Technical College","Renton Technical College","Renton Technical College","Renton Technical College","Seattle Central College","Seattle Central College","Seattle Central College","Seattle Central College","Seattle Central College","Shoreline Community College","Shoreline Community College","Shoreline Community College","Shoreline Community College","Shoreline Community College","Skagit Valley College","Skagit Valley College","Skagit Valley College","Skagit Valley College","Skagit Valley College","South Puget Sound Community College","South Puget Sound Community College","South Puget Sound Community College","South Puget Sound Community College","South Puget Sound Community College","South Seattle College","South Seattle College","South Seattle College","South Seattle College","South Seattle College","Spokane Community College","Spokane Community College","Spokane Community College","Spokane Community College","Spokane Community College","Spokane Falls Community College","Spokane Falls Community College","Spokane Falls Community College","Spokane Falls Community College","Spokane Falls Community College","Tacoma Community College","Tacoma Community College","Tacoma Community College","Tacoma Community College","Tacoma Community College","The Evergreen State College","The Evergreen State College","The Evergreen State College","The Evergreen State College","The Evergreen State College","University of Washington-Bothell Campus","University of Washington-Bothell Campus","University of Washington-Bothell Campus","University of Washington-Bothell Campus","University of Washington-Bothell Campus","University of Washington-Seattle Campus","University of Washington-Seattle Campus","University of Washington-Seattle Campus","University of Washington-Seattle Campus","University of Washington-Seattle Campus","University of Washington-Tacoma Campus","University of Washington-Tacoma Campus","University of Washington-Tacoma Campus","University of Washington-Tacoma Campus","University of Washington-Tacoma Campus","Walla Walla Community College","Walla Walla Community College","Walla Walla Community College","Walla Walla Community College","Walla Walla Community College","Washington State University","Washington State University","Washington State University","Washington State University","Washington State University","Wenatchee Valley College","Wenatchee Valley College","Wenatchee Valley College","Wenatchee Valley College","Wenatchee Valley College","Western Washington University","Western Washington University","Western Washington University","Western Washington University","Western Washington University","Whatcom Community College","Whatcom Community College","Whatcom Community College","Whatcom Community College","Whatcom Community College","Yakima Valley College","Yakima Valley College","Yakima Valley College","Yakima Valley College","Yakima Valley College"],["2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24","2019/20","2020/21","2021/22","2022/23","2023/24"],[null,null,"$6,714","$4,176","$6,292",null,null,"$8,774","$11,289","$11,430",null,null,"$3,911","$4,971","$5,997",null,null,"$7,460","$10,875","$12,210",null,null,"$8,893","$12,612","$12,281",null,null,"$16,768","$14,715","$18,476",null,null,"$7,303","$7,600","$9,862",null,null,"$7,091","$9,826","$11,465",null,null,"$5,961","$3,912","$9,864",null,null,"$8,820","$8,302","$8,317",null,null,"$11,676","$13,091","$13,886",null,null,"$8,583","$13,461","$11,010",null,null,"$8,735","$10,627","$10,684",null,null,"$7,843","$3,149","$4,783",null,null,"$8,670","$12,447","$13,803",null,null,"$8,295","$10,878","$9,879",null,null,"$7,499","$5,886","$6,817",null,null,"$7,568","$8,222","$7,630",null,null,"$8,273","$8,351","$10,740",null,null,"$7,011","$7,755","$7,172",null,null,"$3,926","$4,529","$9,246",null,null,"$7,974","$10,123","$10,222",null,null,"$7,288","$5,051","$8,296",null,null,"$6,612","$6,329","$8,819",null,null,"$7,767","$8,513","$8,585",null,null,"$6,628","$6,116","$6,064",null,null,"$7,050","$9,090","$9,132",null,null,"$7,234","$6,802","$6,004",null,null,"$5,740","$6,206","$5,473",null,null,"$6,140","$7,402","$7,409",null,null,"$7,119","$9,321","$8,376",null,null,"$20,891","$22,585","$24,319",null,null,"$10,495","$10,898","$12,319",null,null,"$13,404","$13,485","$14,091",null,null,"$10,897","$10,017","$10,163",null,null,"$6,069","$8,343","$9,406",null,null,"$15,484","$14,401","$14,971",null,null,"$7,650","$10,733","$9,722",null,null,"$18,373","$18,680","$21,193",null,null,"$6,948","$9,608","$11,795",null,null,"$9,143","$10,402","$11,843"],["$6,150","$7,734","$4,541","$3,340","$4,403","$6,775","$6,765","$7,534","$9,806","$9,500","-$1,007","$3,799","$3,802","$2,121","$4,587","$6,169","$4,919","$6,218","$9,385","$10,060","$7,753","$5,040","$6,558","$11,810","$10,480","$10,452","$11,804","$10,471","$7,978","$11,846","$5,026","$5,608","$6,741","$7,196","$8,471","$6,893","$5,986","$5,268","$8,031","$8,773","$6,434","$4,734","$4,708","$3,264","$8,515","$8,704","$8,457","$8,081","$7,480","$7,010","$7,657","$8,449","$6,350","$8,578","$9,547","$7,164","$6,206","$7,470","$12,686","$9,133","$6,957","$6,602","$7,340","$9,104","$8,798","$4,660","$5,884","$6,895","$1,557","$2,988","$7,737","$6,218","$7,186","$10,534","$11,415","$5,273","$7,376","$6,996","$9,875","$8,984","$8,088","$6,696","$5,123","$4,219","$5,255","$6,430","$5,257","$5,582","$6,427","$6,078","$4,216","$3,868","$7,159","$7,776","$9,241","$6,218","$5,581","$5,636","$5,352","$4,214","$6,122","$2,284","$3,509","$3,080","$8,721","$6,771","$4,608","$5,903","$8,248","$7,816","$5,962","$5,228","$6,627","$4,050","$7,034","$4,132","$4,875","$5,762","$5,808","$7,883","$7,398","$5,242","$7,769","$8,661","$7,390","$5,701","$6,500","$5,216","$4,672","$4,337","$6,111","$6,451","$6,133","$8,414","$7,757","$6,948","$6,768","$6,660","$6,149","$5,744","$3,739","$3,420","$4,400","$3,951","$4,012","$4,377","$3,740","$3,976","$5,315","$4,477","$3,960","$5,280","$5,727","$7,917","$7,112","$9,711","$18,968","$18,910","$19,969","$22,079","$6,864","$4,557","$5,019","$5,081","$5,573","$5,194","$4,516","$5,963","$6,398","$6,384","$5,854","$4,923","$5,253","$4,709","$4,458","$4,955","$5,920","$3,337","$6,527","$8,224","$8,448","$2,325","$8,032","$7,147","$7,074","$5,696","$5,244","$6,510","$8,791","$7,094","$9,979","$3,885","$11,513","$11,416","$12,915","$4,507","$5,657","$5,163","$8,666","$9,814","$6,284","$7,384","$7,940","$9,106","$10,543"],["$8,225","$7,953","$8,019","$2,319","$7,013","$8,550","$7,910","$7,444","$9,558","$10,049",null,null,"$2,059","$6,945","$6,826","$5,391","$6,287","$6,329","$10,043","$11,464","$8,227","$7,514","$9,353","$9,740","$8,673","$12,697","$13,371","$13,120","$11,430","$13,942","$6,088","$7,700","$7,429","$7,525","$9,395","$6,988","$6,641","$6,716","$8,468","$10,015","$6,941","$5,919","$6,192","$3,328","$8,235","$8,964","$7,750","$8,094","$7,965","$7,642","$8,595","$8,974","$6,972","$8,788","$10,204","$7,365","$6,222","$8,319","$12,004","$9,942","$9,049","$7,805","$8,071","$10,039","$10,992","$5,104","$7,103","$7,967","$3,536","$2,129","$8,625","$8,031","$8,033","$11,801","$12,433","$6,081","$7,748","$7,833","$10,004","$9,689","$8,085","$6,890","$6,643","$3,827","$7,088","$6,287","$6,004","$7,496","$8,037","$7,069","$4,111","$5,694","$8,880","$7,002","$9,989","$7,846","$6,522","$7,655","$6,386","$5,852","$6,474","$4,490","$3,849","$2,384","$8,339","$8,354","$6,385","$7,192","$8,417","$9,066","$4,762","$4,080","$7,743","$4,344","$8,137","$4,473","$6,034","$6,245","$5,570","$8,893","$6,349","$8,691","$8,628","$8,042","$7,997","$6,514","$6,855","$6,352","$6,000","$5,476","$7,722","$7,517","$6,195","$7,796","$8,765","$7,813","$5,951","$7,206","$7,592","$4,758","$5,140","$4,195","$5,248","$5,152","$4,327","$5,397","$5,175","$5,246","$6,233","$7,473","$4,933","$7,523","$7,726","$9,186","$7,691","$12,613","$21,174","$21,062","$20,956","$22,607","$6,966","$4,498","$5,999","$5,969","$6,350","$6,399","$5,082","$6,369","$6,601","$7,039","$5,788","$5,765","$5,636","$5,936","$6,135","$4,793","$5,565","$6,409","$8,085","$8,825","$9,479","$3,968","$9,464","$8,723","$8,971","$7,777","$7,650","$7,247","$9,496","$10,336","$11,357","$4,818","$12,999","$12,741","$14,147","$7,709","$4,262","$7,596","$8,510","$10,010","$7,604","$7,744","$8,576","$9,655","$10,955"],["$8,323","$11,009","$12,441","$6,006","$7,371","$10,072","$9,168","$10,259","$13,100","$13,829","$3,692",null,"$6,825","$7,399","$6,510","$9,315","$5,990","$9,240","$12,029","$14,011","$9,644","$11,569","$11,048","$13,083","$13,320","$17,196","$17,824","$15,541","$15,182","$16,022","$8,431","$10,089","$9,216","$10,081","$12,021","$9,727","$8,505","$7,574","$10,892","$13,291","$9,064","$5,837","$10,669","$3,365","$11,534","$11,513","$9,804","$10,488","$8,973","$9,595","$12,224","$12,256","$10,071","$12,004","$12,292","$10,316","$10,805","$9,279","$14,089","$13,101","$9,215","$9,366","$10,863","$12,332","$12,436","$7,239","$9,017","$7,554","$4,969","$6,781","$10,146","$10,730","$10,012","$13,329","$14,756","$8,479","$8,661","$9,543","$14,012","$11,209","$13,290","$10,152","$11,647","$8,977","$9,784","$7,383","$8,813","$7,536","$9,265","$9,483","$6,499","$8,627","$9,738","$9,872","$13,514","$10,171","$8,706","$8,788","$9,655","$8,923","$8,187","$5,318","$4,200","$6,829","$9,681","$10,078","$7,711","$8,633","$10,579","$11,592","$9,874","$7,352","$6,252","$8,250","$9,790","$7,159","$8,846","$9,159","$9,070","$10,422","$10,665","$8,182","$9,313","$12,972","$10,321","$8,517","$8,082","$8,042","$5,980","$7,109","$9,078","$9,205","$8,802","$9,415","$9,655","$11,167","$7,922","$8,647","$7,748","$7,276","$6,952","$7,067","$7,301","$7,773","$5,928","$7,829","$7,743","$7,920","$8,661","$8,274","$8,250","$8,526","$6,777","$9,903","$8,108","$16,404","$23,471","$23,318","$24,430","$25,723","$9,439","$7,791","$8,992","$8,059","$8,415","$8,393","$7,271","$8,907","$7,817","$8,110","$8,147","$6,325","$8,832","$7,900","$6,748","$7,351","$7,263","$7,758","$8,869","$9,301","$14,909","$7,762","$13,409","$12,308","$11,519","$8,506","$8,478","$9,280","$12,650","$10,806","$16,819","$7,842","$15,867","$16,177","$17,539","$8,670","$7,753","$9,267","$11,745","$12,411","$9,502","$9,660","$9,577","$11,646","$13,029"],["$13,762","$13,882","$14,834","$7,572","$12,978","$14,454","$15,616","$12,155","$15,408","$16,815","$11,694",null,"$11,098","$11,503","$6,412","$13,998","$13,338","$13,317","$12,906","$17,076","$13,459","$9,694","$11,341","$15,916","$17,128","$21,708","$22,556","$21,039","$18,886","$21,682","$10,781","$12,175","$13,945","$9,045","$13,121","$13,268","$13,683","$11,700","$14,631","$16,017","$12,912","$10,832",null,"$9,998","$13,166","$14,436","$12,445","$12,267","$10,305","$11,019","$17,266","$16,255","$16,137","$18,464","$17,596","$13,548","$12,169","$11,186","$18,161","$15,000","$13,930","$13,773","$15,111","$15,191","$12,643","$12,774","$14,245","$14,480","$5,259","$8,318","$14,834","$13,734","$15,124","$15,074","$18,681","$9,047","$10,034","$12,535","$11,413","$11,455","$14,884","$12,018","$12,592","$10,820","$4,592","$12,928","$11,613","$11,334","$14,179","$10,482","$11,939","$13,564","$13,651","$14,819","$13,526","$13,221","$11,074","$9,020","$11,184","$9,468","$9,825","$10,904","$5,590","$11,112","$11,193","$14,037","$12,101","$11,990","$14,936","$14,309","$12,684","$7,703","$14,777","$13,031","$13,861","$12,829","$10,104","$10,093","$7,563","$11,555","$12,132","$12,592","$11,622","$13,853","$12,323","$12,056","$12,469","$11,474","$9,822","$7,773","$12,586","$12,421","$12,401","$11,385","$11,781","$10,711","$15,454","$11,047","$5,822","$7,409","$10,371","$10,670","$10,706","$12,382","$10,391","$11,656","$11,041","$10,272","$12,532","$13,377","$11,203","$10,911","$10,932","$13,275","$12,371","$21,614","$24,660","$24,480","$25,683","$27,346","$17,656","$14,301","$16,235","$16,230","$15,215","$16,894","$13,359","$16,698","$17,234","$14,328","$15,007","$13,842","$15,131","$16,772","$11,449","$11,625",null,"$10,049","$13,073","$12,419","$21,519","$14,670","$20,049","$19,445","$18,426","$13,419","$14,722","$11,980","$16,566","$12,534","$21,763","$14,157","$21,551","$21,581","$24,301","$12,286","$11,912","$12,296","$17,893","$17,032","$13,035","$14,355","$14,292","$14,200","$14,851"],["$14,385","$14,934","$14,579","$13,718","$17,404","$14,388","$15,557","$15,744","$19,621","$19,973",null,null,"$12,414","$14,885","$15,444","$12,360","$14,810","$14,934","$18,407","$19,828","$14,832","$15,245","$15,893","$19,000","$21,077","$22,650","$23,895","$24,287","$22,366","$26,719",null,null,null,"$8,039",null,"$14,448","$14,116","$12,996","$16,036","$17,813","$13,643","$13,445","$10,951","$13,974","$16,160","$16,105","$15,691","$15,841","$16,108","$17,228","$18,760","$19,571","$20,221","$20,564","$22,279","$14,373","$15,438","$12,995","$18,878","$20,062","$15,133","$15,266","$15,717","$17,603","$18,514","$11,859","$12,615","$14,067","$9,110","$15,073","$15,907","$15,763","$15,263","$19,968","$21,533",null,"$15,395","$8,575","$19,642","$12,378","$14,884","$14,635","$14,643","$15,351","$16,339","$13,230","$13,690","$12,944","$15,683","$14,192","$13,318","$13,846",null,"$16,377","$18,943","$14,466","$14,252","$14,622","$13,478","$13,478","$13,899","$12,007","$10,040","$12,892","$16,510","$14,465","$13,418","$13,705","$16,315","$17,249","$14,098",null,"$14,777","$13,962","$16,335",null,"$12,219","$11,455","$10,224","$16,989","$13,626","$14,675","$14,933","$18,258","$16,328","$13,688","$13,666","$13,795","$12,437","$14,102","$12,991","$14,095","$10,630","$16,913","$16,766","$11,222",null,"$3,118",null,"$10,615","$11,054","$10,781","$11,779","$13,615","$12,950","$12,013","$11,103","$12,172","$13,726","$14,825","$12,375","$12,693","$12,485","$15,824","$16,093","$21,781","$24,865","$24,688","$25,934","$28,477","$22,404","$20,541","$22,455","$23,389","$25,993","$25,264","$23,292","$27,240","$28,383","$30,019","$20,078","$18,180","$21,342","$22,095","$22,183","$11,799","$14,523","$13,746","$15,953","$17,566","$23,844","$18,184","$24,273","$24,472","$24,726","$14,948","$13,880","$15,527","$17,815","$18,726","$23,101","$16,098","$24,472","$25,698","$27,984","$13,690","$13,212","$13,555","$15,888","$19,441","$14,350","$14,679","$15,502","$17,344","$20,259"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Institution name<\/th>\n      <th>Academic year<\/th>\n      <th>Average net price \nstudents awarded any Title IV aid<\/th>\n      <th>Average net price (income 0-30,000)<\/th>\n      <th>Average net price (income 30,001-48,000)<\/th>\n      <th>Average net price (income 48,001-75,000)<\/th>\n      <th>Average net price (income 75,001-110,000)<\/th>\n      <th>Average net price (income over 110,000)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"lfrtipB","buttons":["copy","csv"],"lengthMenu":[[10,25,50,-1],["10","25","50","All"]],"info":false,"paging":false,"searching":true,"scrollY":"200px","scrollX":true,"scrollCollapse":true,"columnDefs":[{"name":"Institution name","targets":0},{"name":"Academic year","targets":1},{"name":"Average net price \nstudents awarded any Title IV aid","targets":2},{"name":"Average net price (income 0-30,000)","targets":3},{"name":"Average net price (income 30,001-48,000)","targets":4},{"name":"Average net price (income 48,001-75,000)","targets":5},{"name":"Average net price (income 75,001-110,000)","targets":6},{"name":"Average net price (income over 110,000)","targets":7}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<section id="recommended-uses" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="recommended-uses"><span class="header-section-number">6.1</span> Recommended uses</h2>
+<section id="most-common-uses" class="level3">
+<h3 class="anchored" data-anchor-id="most-common-uses">Most common uses</h3>
+<ul>
+<li><p>View the trends in average net price paid over time and across institutions.</p></li>
+<li><p>View trends in average net price by different student-family income level.</p></li>
+</ul>
+</section>
+<section id="what-to-know-when-using-this-measure" class="level3">
+<h3 class="anchored" data-anchor-id="what-to-know-when-using-this-measure">What to know when using this measure</h3>
+<ul>
+<li><p>All dollar values are nominal values and not adjusted for inflation.</p></li>
+<li><p>The average net price reported only includes students who received any federal title IV aid. This includes federal need-based grants and need-based loans.</p></li>
+<li><p>Students must complete the Free Application for Federal Aid (FAFSA) to be eligible for title IV aid.</p></li>
+<li><p>Average net price is calculated using total cost of attendance and the total federal, state, local government, and institutional aid awarded to a student.</p></li>
+<li><p>The total cost of attendance is the sum of published tuition and required fees, books, supplies, and a weighted average of food, housing, and other expenses.</p></li>
+<li><p>Average net price is an estimate of what students pay to attend an institution. Actual cost of attendance may vary by student.</p></li>
+<li><p>Prior to the 2021/22 academic year, institutions reported the average net price for Title IV aid recipients only by income level. Reported IPEDS data does not contain the average net price for all recipients prior to the data reported in the 2021/22 academic year.</p></li>
+</ul>
+</section>
+<section id="related-fields" class="level3">
+<h3 class="anchored" data-anchor-id="related-fields">Related fields</h3>
+<ul>
+<li>The published in-state, on campus cost of attendance is used to calculate average net price. See <em>[cost_of_attendance].</em></li>
+</ul>
+</section>
+</section>
+<section id="links" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="links"><span class="header-section-number">6.2</span> Links</h2>
+<ul>
+<li>ERDC publishes the average net price for four-year institutions as part of the <a href="https://erdc.wa.gov/data-dashboards/public-four-year-finance-dashboard">Public Four Year Finance Dashboard</a></li>
+</ul>
+</section>
+<section id="definitions" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="definitions"><span class="header-section-number">6.3</span> Definitions</h2>
+<section id="operational-definition" class="level3">
+<h3 class="anchored" data-anchor-id="operational-definition">Operational Definition</h3>
+<p>Average net price is generated by subtracting the average amount of federal, state or local government, or institutional grant and scholarship aid from the total cost of attendance. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average food and housing and other expenses.</p>
+<p>The weighted average for food and housing and other expenses is generated as follows:</p>
+<p>(amount for on-campus food, housing and other expenses * # of students living on-campus. + amount for off-campus (with family) food, housing and other expenses * # of students living off-campus with family + amount for off-campus (not with family) food, housing and other expenses * # of students living off-campus not with family) divided by the total # of students.</p>
+<p>Students whose living arrangements are unknown are excluded from the calculation. For some institutions the # of students by living arrangement will be known, but dollar amounts will not be known. In this case the # of students with no corresponding dollar amount will be excluded from the denominator.</p>
+<p>Applicable to public institutions with standard calendar systems (semester, quarter, trimester, 4-1-4) that report financial aid data for students enrolled for the FALL and awarded aid anytime during the full aid year.</p>
+<p>Full-time, first-time degree/certificate-seeking undergraduates - A student enrolled in a 4- or 5-year bachelor’s degree program, an associate’s degree program, or a vocational or technical program below the baccalaureate level, who has no prior postsecondary experience, and is enrolled for 12 or more semester credits, or 12 or more quarter credits, or 24 or more clock hours a week each term.</p>
+<p>In-state tuition is the tuition charged by institutions to those students who meet the state’s or institution’s residency requirements. In-district tuition is the tuition charged by the institution to those students residing in the locality in which they attend school and may be a lower rate than in-state tuition if offered by the institution.”</p>
+</section>
+<section id="field-glossary" class="level3">
+<h3 class="anchored" data-anchor-id="field-glossary">Field Glossary</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top table-sm table-striped small">
+<caption>Field name, source reference &amp; definition by data system &amp; table</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; padding-top: 0; padding-bottom: 0;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: left; padding-top: 0; padding-bottom: 0;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: left; padding-top: 0; padding-bottom: 0;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-grouplength="7">
+<td colspan="3" style="border-bottom: 1px solid"><strong>IPEDS: Cost Survey</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">INSTNM</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">INSTNM</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Institution (entity) name</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">Average net price (income 0-30,000)-students awarded Title IV federal financial aid</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">NPIS412</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Average net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (0-30,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">Average net price (income 30,001-48,000)-students awarded Title IV federal financial aid</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">NPIS422</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Average net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (30,001-48,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">Average net price (income 48,001-75,000)-students awarded Title IV federal financial aid</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">NPIS432</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Average net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (48,001-75,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">Average net price (income 75,001-110,000)-students awarded Title IV federal financial aid</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">NPIS442</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Average net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (75,001-110,000). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">Average net price (income over 110,000)-students awarded Title IV federal financial aid</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">NPIS452</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Average net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - INCOME LEVEL (110,001 or more). Title IV federal student aid, includes federal grants or federal student loans. See average net price for full calculation. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">Average net price - all students awarded Title IV federal financial aid</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">NPIS42</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Average net price for full-time, first-time degree/certificate-seeking undergraduates paying the in-state or in-district tuition rate who were awarded title IV federal student aid - all income levels. Title IV federal student aid, includes federal grants or federal student loans. Average net price is generated by subtracting the average amount of federal, state or local government, or institutional grant and scholarship aid from the total cost of attendance. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average food and housing and other expenses. The weighted average for food and housing and other expenses is generated as follows: (amount for on-campus food, housing and other expenses * # of students living on-campus. + amount for off-campus (with family) food, housing and other expenses * # of students living off-campus with family + amount for off-campus (not with family) food, housing and other expenses * # of students living off-campus not with family) divided by the total # of students. Students whose living arrangements are unknown are excluded from the calculation. For some institutions the # of students by living arrangement will be known, but dollar amounts will not be known. In this case the # of students with no corresponding dollar amount will be excluded from the denominator. Applicable to public institutions with standard calendar systems (semester, quarter, trimester, 4-1-4) that report financial aid data for students enrolled for the FALL and awarded aid anytime during the full aid year. Full-time, first-time degree/certificate-seeking undergraduates - A student enrolled in a 4- or 5-year bachelor's degree program, an associate's degree program, or a vocational or technical program below the baccalaureate level, who has no prior postsecondary experience, and is enrolled for 12 or more semester credits, or 12 or more quarter credits, or 24 or more clock hours a week each term. In-state tuition is the tuition charged by institutions to those students who meet the state's or institution's residency requirements. In-district tuition is the tuition charged by the institution to those students residing in the locality in which they attend school and may be a lower rate than in-state tuition if offered by the institution. Title IV aid to students includes grant aid, work study aid, and loan aid. These include: Federal Pell Grant, Federal Supplemental Educational Opportunity Grant (FSEOG), Academic Competitiveness Grant (ACG), National Science and Mathematics Access to Retain Talent Grant (National SMART Grant), Teacher Education Assistance for College and Higher Education (TEACH) Grant, Federal Work-Study, Federal Perkins Loan, Subsidized Direct or FFEL Stafford Loan, and Unsubsidized Direct or FFEL Stafford Loan.</td>
+</tr>
+<tr class="odd" data-grouplength="1">
+<td colspan="3" style="border-bottom: 1px solid"><strong>IPEDS: Derived</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em; padding-top: 0; padding-bottom: 0;" data-indentlevel="1">IPEDS academic year</td>
+<td style="text-align: left; padding-top: 0; padding-bottom: 0;">ACADEMIC_YEAR</td>
+<td style="text-align: left; width: 50em; padding-top: 0; padding-bottom: 0;">Academic year represented</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="technical-definition" class="level3">
+<h3 class="anchored" data-anchor-id="technical-definition">Technical Definition</h3>
+<p>Extracted from the IPEDS data system 10/16/2026.</p>
+</section>
+</section>
+<section id="change-log" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="change-log"><span class="header-section-number">6.4</span> Change Log</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Change Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10/20/2026</td>
+<td>Initial publication</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./debt_at_accumulated_at_institution.html" class="pagination-link" aria-label="Median Federal Loan Debt Accumulated at an Institution">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Median Federal Loan Debt Accumulated at an Institution</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./wa_state_residency_status.html" class="pagination-link" aria-label="Washington State Residency Status">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Washington State Residency Status</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

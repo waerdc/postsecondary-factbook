@@ -1,0 +1,181 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+library(webshot)
+```
+
+```{r definitions}
+#| echo: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx"
+                              ,sheet = "POC_definitions")%>%
+  filter(net_price==1)
+```
+
+```{r data}
+#| include: false
+POC_data <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet="net_price")%>%
+      mutate(across(
+    .cols = -c(UNITID, INSTNM,ACADEMIC_YEAR),   # exclude these columns
+      .fns = ~ suppressWarnings(as.numeric(.)) # safely convert
+    # .fns = ~ dollar(.x)       # format as dollar
+  ))%>%
+      mutate(across(
+    .cols = c(starts_with("N")),   # include these columns
+     .fns = ~ dollar(.x,accuracy = 1)       # format as dollar
+  ))%>%
+  select(UNITID
+          ,"Institution name" = INSTNM
+         ,"Academic year" = ACADEMIC_YEAR
+  ,"Average net price \nstudents awarded any Title IV aid" = NPIS42
+,"Average net price (income 0-30,000)" =NPIS412
+,"Average net price (income 30,001-48,000)" = NPIS422
+,"Average net price (income 48,001-75,000)" = NPIS432  
+,"Average net price (income 75,001-110,000)"= NPIS442 
+,"Average net price (income over 110,000)" = NPIS452)
+
+
+```
+
+# Average Net Price
+
+
+Average net price for full-time, first-time degree/certificate-seeking undergraduates who were awarded any title IV federal student aid.  Title IV federal student aid, includes federal grants or federal student loans. 
+
+Average net price is the total cost of attendance minus the average amount of federal, state or local or institutional grant or scholarship aid. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average room and board and other expenses.
+
+Nominal amount reported. Net price not adjusted for inflation.
+
+```{r data_table}
+#| echo: false
+
+caption_text <- paste("Average Net Price")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+disclaimer<-"Total average net price for Title IV aid recipients not reported before 2021/22 academic year"
+POC_data%>%
+  arrange(`Institution name`
+          ,`Academic year`
+          )%>%
+  select(-UNITID)%>%
+datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+    htmltools::tags$em(last_updated),
+    htmltools::tags$br(),
+    htmltools::tags$smal(disclaimer)
+        # ,cat(caption_text)
+)
+    ,rownames= FALSE
+    ,escape = FALSE,  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+                ,searching = TRUE
+               ,scrollY = "200px"
+               ,scrollX = TRUE
+               ,scrollCollapse = TRUE)
+               )
+    
+
+```
+
+## Recommended uses
+
+### Most common uses
+
+- View the trends in average net price paid over time and across institutions.
+
+- View trends in average net price by different student-family income level.
+
+### What to know when using this measure
+
+- All dollar values are nominal values and not adjusted for inflation.
+
+- The average net price reported only includes students who received any federal title IV aid. This includes federal need-based grants and need-based loans. 
+
+- Students must complete the Free Application for Federal Aid (FAFSA) to be eligible for title IV aid. 
+
+- Average net price is calculated using total cost of attendance and the total federal, state, local government, and institutional aid awarded to a student.
+
+- The total cost of attendance is the sum of published tuition and required fees, books, supplies, and a weighted average of food, housing, and other expenses.
+
+- Average net price is an estimate of what students pay to attend an institution. Actual cost of attendance may vary by student.
+
+- Prior to the 2021/22 academic year, institutions reported the average net price for Title IV aid recipients only by income level. Reported IPEDS data does not contain the average net price for all recipients prior to the data reported in the 2021/22 academic year. 
+
+### Related fields
+
+- The published in-state, on campus cost of attendance is used to calculate average net price. See *\[cost_of_attendance\].*
+
+## Links
+
+- ERDC publishes the average net price for four-year institutions as part of the [Public Four Year Finance Dashboard](https://erdc.wa.gov/data-dashboards/public-four-year-finance-dashboard)
+
+## Definitions
+
+### Operational Definition
+
+Average net price is generated by subtracting the average amount of federal, state or local government, or institutional grant and scholarship aid from the total cost of attendance. Total cost of attendance is the sum of published tuition and required fees (lower of in-district or in-state), books and supplies and the weighted average food and housing and other expenses.
+
+The weighted average for food and housing and other expenses is generated as follows:
+
+(amount for on-campus food, housing and other expenses \* \# of students living on-campus. + amount for off-campus (with family) food, housing and other expenses \* \# of students living off-campus with family + amount for off-campus (not with family) food, housing and other expenses \* \# of students living off-campus not with family) divided by the total \# of students.
+
+Students whose living arrangements are unknown are excluded from the calculation. For some institutions the \# of students by living arrangement will be known, but dollar amounts will not be known. In this case the \# of students with no corresponding dollar amount will be excluded from the denominator.
+
+Applicable to public institutions with standard calendar systems (semester, quarter, trimester, 4-1-4) that report financial aid data for students enrolled for the FALL and awarded aid anytime during the full aid year.
+
+Full-time, first-time degree/certificate-seeking undergraduates - A student enrolled in a 4- or 5-year bachelor's degree program, an associate's degree program, or a vocational or technical program below the baccalaureate level, who has no prior postsecondary experience, and is enrolled for 12 or more semester credits, or 12 or more quarter credits, or 24 or more clock hours a week each term.
+
+In-state tuition is the tuition charged by institutions to those students who meet the state's or institution's residency requirements. In-district tuition is the tuition charged by the institution to those students residing in the locality in which they attend school and may be a lower rate than in-state tuition if offered by the institution."
+
+
+### Field Glossary
+```{r kbl_definitions}
+#| echo: false
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  dplyr::select(source_field_name
+                ,source_field
+         ,definition
+)%>%
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+
+### Technical Definition
+
+Extracted from the IPEDS data system 10/16/2026.
+
+## Change Log
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 10/20/2026  | Initial publication |
+|             |                     |
+

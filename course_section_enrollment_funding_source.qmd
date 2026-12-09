@@ -1,0 +1,293 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+library(webshot)
+```
+
+```{r definitions}
+#| echo: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx"
+                              ,sheet = "POC_definitions")%>%
+    filter(course_section_enrollment_funding==1)
+
+```
+
+```{r data}
+#| include: false
+tbl_crs_section_enrollment_funding <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet="crs_section_enrollment_funding")
+
+```
+
+# Course Section Enrollment Funding Source
+
+The course section enrollment funding source describes the primary fund source that covers a student's enrollment in a course section. These data are primarily used to identify enrollment in state-funded courses including state-funded dual enrollment courses such as Running Start and College in the High School.
+
+ERDC primarily uses course section enrollment to classify enrollment into state- and non-state-funded enrollment. State funded enrollment includes both state funds appropriated to the institution providing the course as well as state-funded contracts. State-funded contracts are often labeled as other-state funding.
+
+Course section enrollment funding also includes fund sources for high school dual credit courses and non-state funded sources. Non-state funded sources include other contract funded, student self-funded, and waiver-based funded course section enrollment.
+
+Four-year institutions report these data by course section. Two-year institutions report these data by student course section enrollment status.
+
+```{r data_table}
+#| echo: false
+
+caption_text <- paste("Annual Full-Time Equivalent Enrollment by Funding Source")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+disclaimer <-paste("Data for most recent academic may be incomplete")
+
+tbl_crs_section_enrollment_funding%>%
+  mutate(funding_source_desc = paste(funding_source,funding_source_desc,sep=": "))%>%
+  select(-funding_source)%>%
+
+  arrange(academic_year)%>%
+  mutate(annual_FTE= case_when(annual_FTE <10 ~'<10'
+                               ,TRUE ~ comma(round(annual_FTE,0)))
+         )%>%
+  pivot_wider(names_from = academic_year
+              ,values_from = annual_FTE)%>%
+  
+  select(-system_source)%>%
+  arrange(sector
+          ,funding_source_desc)%>%
+datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+    htmltools::tags$em(last_updated),
+    htmltools::tags$br(),
+    htmltools::tags$small(disclaimer)
+)
+    ,rownames= FALSE
+    ,escape = FALSE  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+               ,searching = FALSE
+               ,scrollY = "200px"
+               ,scrollX = TRUE
+               ,scrollCollapse = TRUE
+               )
+               )
+    
+
+```
+
+## Recommended Uses
+
+### Most common uses
+
+- Provide full-time-equivalent enrollment trends in state-funded courses.
+
+- Identify enrollment in high school dual enrollment programs like Running Start and College in the High School.
+
+### What to know when using this measure
+
+- Students may enroll in multiple courses with different funding sources. When reporting enrollment by funding source, use full-time-equivalency rates to provide an accurate, comparable enrollment rate.
+
+- For four-year institutions, use the primary student enrollment campus for reporting unless examining campus-specific enrollment trends. ERDC typically reports these data by the primary student enrollment campus.
+
+### Related fields
+
+- FTE is commonly used to report enrollment by course section enrollment funding source. See *\[annual_FTE\].*
+
+- See *\[student_course_enrollment\]* and *\[campus_course_enrollment\]* for additional details. (*Coming soon*).
+
+## Links
+
+## Definitions
+
+### Operational Definitions
+
+Course section enrollment funding is specified at the student and course section level. Calculations of enrollment by funding source typically reported in term of student full-time equivalency rates. Due to data limitations, some institutions may request that specific funding types for summer terms be excluded from output. Specifically, ERDC excludes state-funded and state-funded contract FTE from any summer reporting starting in 2026.
+
+### Field Glossary
+
+```{r kbl_definitions}
+#| echo: false
+
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  # select(-system_source_table
+  #        ,-system_source
+  #        ,-`source table`
+  #        ,-`system name`)%>%
+  select(source_field
+         ,system_reference
+         ,definition
+)%>%
+
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+### Technical Definition
+
+Example logic used for calculating the measure:
+
+```{sql}
+--| eval: false
+
+SELECT 'PCHEES' AS system_source
+		,'Public four-year institutions' AS sector		
+		,academic_year
+		,funding_source
+		,funding_source_desc
+		,SUM(term_FTE / fte_annual_rate) AS annual_FTE
+FROM (
+SELECT	academic_year
+		,term
+		,fte_annual_rate
+		,funding_source
+		,funding_source_desc
+		,SUM(credit_hours_attempted) / fte_term_rate AS term_FTE
+FROM (SELECT S.academic_year
+			,S.term 
+			,S.index
+			,S.institution
+			,S.campus
+			,R.funding_source
+			,CASE WHEN funding_source = '100' THEN 'State Funds Appropriated to Institution Providing Course' 
+				WHEN funding_source = '201' THEN 'State-Funded Contract with SBCTC for EWU & Clark College Partnership' 
+				WHEN funding_source = '203' THEN 'State-Funded Contract with SBCTC for CWU & Edmonds Community College Partnership' 
+				WHEN funding_source = '204' THEN 'State-Funded Contract with SBCTC for CWU & Pierce College Partnership' 
+				WHEN funding_source = '205' THEN 'State-Funded Contract with WSU for CWU & U Center of N Puget Sound Partnership' 
+				WHEN funding_source = '206' THEN 'State-Funded Contract with WSU for TESC & U Center of N Puget Sound Partnership' 
+				WHEN funding_source = '207' THEN 'State-Funded Contract with WSU for WWU & U Center of N Puget Sound Partnership'
+				WHEN funding_source = '208' THEN 'State-Funded Contract with WSU for UW-Bothell & U Center of N Puget Sound Partnership' 
+				WHEN funding_source = '209' THEN 'State-Funded Contract with SBCTC for WSU & Olympic College Partnership' 
+				WHEN funding_source = '210' THEN 'State-Funded Contract with SBCTC for WWU & Olympic College Partnership' 
+				WHEN funding_source = '211' THEN 'State-Funded Contract with SBCTC for WWU & Peninsula College Partnership' 
+				WHEN funding_source = '301' THEN 'State-Funded Contract for Running Start Courses' 
+				WHEN funding_source = '302' THEN 'Other State Funding Dual Enrollment Taught at Institution' 
+				WHEN funding_source = '303' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at Institution' 
+				WHEN funding_source = '401' THEN 'State-Funded Contract for College in High School Courses' 
+				WHEN funding_source = '402' THEN 'Other State Funding Dual Enrollment Taught at High School' 
+				WHEN funding_source = '403' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at High School' 
+				WHEN funding_source = '801' THEN 'Other State Funds' 
+				WHEN funding_source = '901' THEN 'No State Funds' ELSE 'Error' END funding_source_desc
+			,CASE	WHEN crs.course_level = 2 THEN 10 --Graduate
+					ELSE 15 END AS fte_term_rate
+			,CASE	WHEN R.institution IN ('C050' --  'Eastern Semesterly'
+										,'4705' --'Washington State University'
+										)THEN 2
+					ELSE 3 END AS fte_annual_rate
+			,SUM(R.credit_hours_attempted) AS credit_hours_attempted 
+		FROM  S	
+			INNER JOIN  R
+				ON S.index =R.index
+					AND S.academic_year = R.academic_year
+					AND S.term = R.term
+					AND S.institution = R.institution
+					AND S.campus = R.campus
+					AND S.collection= R.collection
+			INNER JOIN  CRS 
+				ON R.academic_year = CRS.academic_year
+					AND R.term = CRS.term 
+					AND R.institution = CRS.institution 
+					AND R.campus =  CRS.campus 
+					AND R.collection = CRS.collection 
+					AND R.course = CRS.course 
+					AND R."section" = CRS."section" 
+	WHERE R.collection =2
+			AND R.academic_year>=200910
+	GROUP BY S.academic_year
+			,S.term 
+			,S.index
+			,S.institution
+			,S.campus
+			,R.funding_source
+			,CASE WHEN funding_source = '100' THEN 'State Funds Appropriated to Institution Providing Course' 
+				WHEN funding_source = '201' THEN 'State-Funded Contract with SBCTC for EWU & Clark College Partnership' 
+				WHEN funding_source = '203' THEN 'State-Funded Contract with SBCTC for CWU & Edmonds Community College Partnership' 
+				WHEN funding_source = '204' THEN 'State-Funded Contract with SBCTC for CWU & Pierce College Partnership' 
+				WHEN funding_source = '205' THEN 'State-Funded Contract with WSU for CWU & U Center of N Puget Sound Partnership' 
+				WHEN funding_source = '206' THEN 'State-Funded Contract with WSU for TESC & U Center of N Puget Sound Partnership' 
+				WHEN funding_source = '207' THEN 'State-Funded Contract with WSU for WWU & U Center of N Puget Sound Partnership'
+				WHEN funding_source = '208' THEN 'State-Funded Contract with WSU for UW-Bothell & U Center of N Puget Sound Partnership' 
+				WHEN funding_source = '209' THEN 'State-Funded Contract with SBCTC for WSU & Olympic College Partnership' 
+				WHEN funding_source = '210' THEN 'State-Funded Contract with SBCTC for WWU & Olympic College Partnership' 
+				WHEN funding_source = '211' THEN 'State-Funded Contract with SBCTC for WWU & Peninsula College Partnership' 
+				WHEN funding_source = '301' THEN 'State-Funded Contract for Running Start Courses' 
+				WHEN funding_source = '302' THEN 'Other State Funding Dual Enrollment Taught at Institution' 
+				WHEN funding_source = '303' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at Institution' 
+				WHEN funding_source = '401' THEN 'State-Funded Contract for College in High School Courses' 
+				WHEN funding_source = '402' THEN 'Other State Funding Dual Enrollment Taught at High School' 
+				WHEN funding_source = '403' THEN 'Non-State/Unknown Funding Dual Enrollment Taught at High School' 
+				WHEN funding_source = '801' THEN 'Other State Funds' 
+				WHEN funding_source = '901' THEN 'No State Funds' ELSE 'Error' END 
+			,CASE	WHEN crs.course_level = 2 THEN 10 --Graduate
+					ELSE 15 END 
+			,CASE	WHEN R.institution IN ('C050' --  'Eastern Semesterly'
+										,'4705' --'Washington State University'
+										)THEN 2
+					ELSE 3 END) QRY
+GROUP BY term
+		,academic_year
+		,fte_term_rate
+		,fte_annual_rate
+		,funding_source
+		,funding_source_desc) T
+GROUP BY academic_year
+	,funding_source
+		,funding_source_desc
+
+UNION ALL
+SELECT 'SBCTC' AS system_source
+		,'Public two-year institutions' AS sector		
+		,academic_year
+		,FUND_SOURCE_ENROLLMENT 
+		,CASE WHEN FUND_SOURCE_ENROLLMENT = 'S' THEN 'State-supported'
+				WHEN FUND_SOURCE_ENROLLMENT = 'C' THEN 'Contract funded'
+				WHEN  FUND_SOURCE_ENROLLMENT = 'U' THEN 'Student Funded' 
+				WHEN FUND_SOURCE_ENROLLMENT = 'W' THEN 'Waiver student' 
+				WHEN FUND_SOURCE_ENROLLMENT = 'O' THEN 'Errors'
+				ELSE 'ERROR' END AS FUND_SOURCE_ENROLLMENT_DESC
+		,(FTE/3) AS annual_FTE
+FROM (
+SELECT 	CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) AS academic_year --Formated year
+		,FUND_SOURCE_ENROLLMENT
+
+			,SUM(CAST(FTE AS DECIMAL (18,3))) AS FTE
+FROM S
+	/*display_year provides common display*/
+	INNER JOIN (SELECT DISTINCT YEAR
+						,display_year
+					FROM TD) T
+	ON S.YEAR = T.YEAR 
+GROUP BY T.display_year 
+		,FUND_SOURCE_ENROLLMENT)T
+WHERE academic_year>=200910
+
+
+```
+
+## Change log
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 5/27/2026   | Initial publication |
+|             |                     |

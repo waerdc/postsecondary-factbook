@@ -1,0 +1,212 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+library(webshot)
+```
+
+```{r definitions}
+#| echo: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx"
+                              ,sheet = "POC_definitions")%>%
+  filter(debt_accumluated_at_institution==1)
+```
+
+```{r data}
+#| include: false
+POC_data <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet="debt_accum_at_inst")%>%
+  filter(!DEBT_MDN=="NA"
+         # ,!DEBT_MDN=="PS"
+         )%>%
+  
+      mutate(across(
+    .cols = -c(UNITID, INSTNM,fiscal_year),   # exclude these columns
+      .fns = ~ suppressWarnings(as.numeric(.)) # safely convert
+    # .fns = ~ dollar(.x)       # format as dollar
+  ))%>%
+      mutate(across(
+    .cols = c(ends_with("MDN")),   # include these columns
+     .fns = ~ dollar(.x,accuracy = 1)       # format as dollar
+  ))%>%
+      mutate(across(
+    .cols = c(ends_with("_N")),   # include these columns
+     .fns = ~ comma(.x,accuracy = 1)       # format with comma
+  ))%>%
+  mutate(across(everything(), ~ ifelse(is.na(.), "PS", .)))%>%
+  filter(UNITID != "380377" #Exclude NW Indian College
+         ,!fiscal_year %in% c("FY2015_FY2016"
+                              ,"FY2016_FY2017") #Exclude years with different methodology - 2016-19 and before
+         ) 
+
+```
+
+# Median Federal Loan Debt Accumulated at an Institution
+
+The median federal loan debt accumulated at an institution includes median debt calculations for all undergraduate students who borrowed while enrolled at each institution, and have separated from that institution. Separation includes students who graduate or withdraw from an institution within a fiscal year.
+
+The population includes only undergraduate borrowers of federal loans and only loans that originated at each institution. The debt measure does *not* include the cumulative debt from every prior institution a student attends. Non-federal loans and federal loans not made to students (e.g., Parent PLUS loan) are excluded in this value.
+
+The median debt after graduation by institution originates from the National Student Loan Data System ([NSLDS](https://fsapartners.ed.gov/knowledge-center/topics/financial-partners/national-student-loan-data-system)). The NSLDS is U.S. Department of Education's central database for student aid.
+
+Data extracted from the U.S. Department of Education's [College Scorecard](https://collegescorecard.ed.gov/).
+
+Note that the cohort described by the median total federal student loan debt after graduation differs from the cohort described by the "students receiving federal loans" metric in the College Scorecard. 
+
+This variable uses a two year pooled fiscal year cohort
+
+**This metric should be interpreted as the typical debt level for attending this school alone, not necessarily the total debt to obtain a credential.**
+
+These data are available for all borrowers at the institution, as well as disaggregated by completion or withdrawn stats, FAFSA family income, dependent status, Pell recipient status, gender, and first-generation-in-college status.
+
+```{r data_table}
+#| echo: false
+
+caption_text <- paste("Debt Accumulated at Institution")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+POC_data%>%
+  arrange(UNITID
+          ,fiscal_year
+          )%>%
+  select("Institution name" = INSTNM
+         ,"Pooled seperation year" = fiscal_year     
+         ,"Median debt" = DEBT_MDN        
+         ,"Median debt (income 0 - 30,000)" = LO_INC_DEBT_MDN 
+         ,"Median debt (income 30,001 - 75,000)" =MD_INC_DEBT_MDN
+         ,"Median debt (income over 75,000)" =HI_INC_DEBT_MDN 
+         ,"Total students" = DEBT_N          
+         ,"Total students (income 0 - 30,000)" = LO_INC_DEBT_N   
+         ,"Total students (income 30,001 - 75,000)" =MD_INC_DEBT_N   
+         ,"Total students (income over 75,000)" = HI_INC_DEBT_N  
+         )%>%
+datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+    htmltools::tags$em(last_updated)
+        # ,cat(caption_text)
+)
+    ,rownames= FALSE
+    ,escape = FALSE,  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+                ,searching = TRUE
+               ,scrollY = "200px"
+               ,scrollX = TRUE
+               ,scrollCollapse = TRUE)
+               )
+    
+
+```
+
+## Recommended uses
+
+### Most common uses
+
+- Provide an estimate of the typical loan amounts for students who exclusively attend a single institution.
+
+- Provide estimates of the typical loan amount by student family income as reported on the Free Application for Federal Financial Aid (FAFSA).
+
+- Trends in these data indicate if typically borrowing is growing or declining and how borrowing rates compare to other institutions.
+
+### What to know when using this measure
+
+- All dollar values are nominal values and not adjusted for inflation.
+
+- The debt measure only includes loans that originate at each institution and does not include cumulative debt from any prior institution attended.
+
+- The measure excludes non-federal loans and loans not made to students (e.g., Parent PLUS loan).
+
+- The measure uses a two year pooled fiscal year cohort.
+
+- These data are available for all borrowers at the institution, as well as disaggregated by completion or withdrawn status, FAFSA family income, dependent status, Pell recipient status, gender, and first-generation-in-college status.
+
+- Institutions with high transfer-out rates before completion may exhibit a lower median debt level. This lower debt level may reflect the lack of time a typical student spends at an institution.
+
+### Related fields
+
+- The Department of Education reports median debt for students who have completed a credential by institution on the public [College Scorecard](https://collegescorecard.ed.gov/) website. The variable name in the College Scorecard data is GRAD_DEBT_MDN
+
+## Links
+
+Search colleges at the [College Scorecard](https://collegescorecard.ed.gov/) 
+
+For more detail on the collect of College Scorecard data see [Technical documentation](https://collegescorecard.ed.gov/data/data-documentation/)
+
+## Definitions
+
+### Operational Definition
+
+This is the median loan debt accumulated at the institution by all student borrowers of federal loans who separate (i.e., either graduate or withdraw) in a given fiscal year, measured at the point of separation.
+
+The measure represents the sum of all undergraduate federal loans over students’ college education at the institution for which the median debt is reported for. For example, if a student receives a federal loan for \$2,000 for each of eight semesters at one institution, their cumulative debt is recorded as \$16,000 for that institution.
+
+Additionally, this measure can be placed in context by looking at the borrowing rate of students at the institution (FTFTPCTFLOAN); at institutions where few students borrow, the numbers may represent data outliers.
+
+Data are produced for rolling two-year pooled cohorts. For these variables, years refer to fiscal years (e.g., fiscal year 2018 begins on October 1, 2017, and ends September 30, 2018).
+
+Cumulative loan debt data are also provided by field of study; more information on the field of study data is available in the [College Scorecard technical documentation for the field of study data files]().
+
+### Field Glossary
+
+```{r field_glossary}
+#| echo: false
+
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  # select(-system_source_table
+  #        ,-system_source
+  #        ,-`source table`
+  #        ,-`system name`)%>%
+  dplyr::select(source_field
+         ,system_reference
+         ,definition
+)%>%
+
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+### Technical Definition
+
+Methodology for calculating median debt accumulated changed in the 2017-18 merged College Scorecard file. Prior to 2017-18 release, the median accumulated debt figures included PLUS loans (federal loans to parents of undergraduate students).Starting with the 2017-18 data file, any undergraduate loans dispersed to students post-separation from the institution is now included.
+
+Additionally, the College Scorecard expanded the methodology for determining the completion status of the student. Starting with the merged 2017-18 data file now includes student who had completed an undergraduate degree at any time prior to the separation event or subsequently received a graduate-level are now counted in the completer category.
+
+All dollar values are nominal values and not adjusted for inflation.
+
+Data are produced for rolling two-year pooled cohorts. For these variables, years refer to award years (e.g., award year 2017-18 begins on July 1, 2017, and ends June 30, 2018).
+
+Data are reported at the individual level to the National Student Loan Data System (NSLDS), which is used to distribute federal aid, and published at the aggregate institutional level. While some institutions report these data at the campus level (8-digit OPE ID), data produced for this site are rolled up to the institution level (6-digit OPE ID). In these cases, IPEDS institutions sharing a common 6-digit OPEID are all assigned the median outcome for students across all branches of the institution for NSLDS or tax-data derived measures.
+
+All NSLDS elements are protected for privacy purposes; those data that do not meet reporting standards are shown as “PS”, meaning “Privacy Suppressed”. NSLDS elements are subject to suppression when cell sizes do not meet privacy standards.
+
+## Change Log
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 9/09/2026   | Initial publication |
+|             |                     |

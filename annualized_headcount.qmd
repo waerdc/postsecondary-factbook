@@ -1,0 +1,181 @@
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+```
+
+```{r definitions}
+#| include: false
+POC_definitions <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_definitions.xlsx")%>%
+  filter(annual_HC==1)
+
+```
+
+```{r data}
+#| include: false
+POC_data <- read_excel("C:/Users/MatthewB1105/OneDrive - Washington State Executive Branch Agencies/Desktop/factbook/POC_data_table.xlsx"
+                              ,sheet = "annual_HC")
+```
+
+# Annual Headcount Enrollment
+
+Annual Headcount Enrollment is an enrollment measure that counts the number of unique individuals enrolled at a post-secondary institution.
+
+```{r data_table}
+#| echo: false
+caption_text <- paste("Annual Enrollment Headcount by Sector")
+last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+disclaimer <-paste("Data for most recent academic may be incomplete")
+
+POC_data%>%
+  arrange(academic_year)%>%
+  mutate(headcount=comma(round(headcount,0)))%>%
+  pivot_wider(names_from = academic_year
+              ,values_from = headcount)%>%
+  select(-system_source)%>%
+datatable(  caption = htmltools::tags$caption(
+    style = 'caption-side: top; text-align: left;'
+    ,htmltools::tags$strong(caption_text),
+    htmltools::tags$br(),
+    htmltools::tags$em(last_updated),
+    htmltools::tags$br(),
+    htmltools::tags$small(disclaimer)
+        # ,cat(caption_text)
+)
+    ,rownames= FALSE
+    ,escape = FALSE,  # Allow HTML in footer
+   ,extensions = 'Buttons'
+   ,options = list(dom = 'lfrtipB',
+               buttons = c('copy', 'csv'),
+               lengthMenu = list(c(10,25,50,-1),
+                                 c(10,25,50,"All"))
+               ,info = FALSE
+               ,paging = FALSE
+               ,searching = FALSE)
+               )
+    
+
+
+```
+
+## Recommended Uses
+
+### Most common uses
+
+- Reporting total persons enrolled in a postsecondary institution.
+
+- Reporting enrollment totals by demographic characteristics, program participation, or other enrollment disaggregation.
+
+- Reporting outcome measures like student retention and graduation rates.
+
+### What to know when using this measure
+
+- Consider the context of the data table provided. Depending on the aggregation of the table, a student maybe counted multiple times in a data table.
+
+### Related fields
+
+- Headcount is often reported with full time equivalence rates. See *\[annual_FTE\].*
+
+## Links
+
+- For public four-year enrollment data see: Education Research and Data Center's [Statewide Public Four-Year Dashboard](https://erdc.wa.gov/data-dashboards/statewide-public-four-year-dashboard)
+
+- For public two-year enrollment data see: State Board of Community and Technical Colleges': [Enrollment Data Dashboard](https://www.sbctc.edu/colleges-staff/research/data-public/enrollment-data-dashboard)
+
+*Note that data published in ERDC's Statewide Public Four-Year Dashboard may differ slightly from the data published in this factbook due to data extract timing.*
+
+## Definitions
+
+### Operational Definition
+
+Annual Enrollment Headcount provides the count of individual persons enrolled for credit at a post-secondary institution.
+
+Each enrolled person is counted once per academic year at the level of aggregation provided. A student enrolled in both a public two-year and public four-year institution in the same academic year is counted twice, once at each sector level. Annual headcount reported at the sector level will be lower than the cumulative headcount by institution because students may enroll at multiple institutions in the same academic year.
+
+For four-year institutions, a person must be enrolled in a credit-bearing course.
+
+For two-year institutions, ERDC aligns reporting with the Enrollment Data Dashboard maintained by the State Board of Community and Technical Colleges (SBCTC) found here: [SBCTC - Enrollment Data Dashboard](https://www.sbctc.edu/colleges-staff/research/data-public/enrollment-data-dashboard). Headcount only includes persons enrolled with a with a state, contract, or student fund source, and is eligible for reporting based on the MIS_STAT field. For additional detail on the types of enrollment status excluded from the headcount see FEE_PAY_STATUS in the SBCTC STUCLASS documentation: [STUCLASS Data Dictionary](https://www.sbctc.edu/resources/documents/colleges-staff/data-services/data-warehouse/stuclass.pdf)
+
+Annual headcount includes all academic terms including summer terms unless otherwise noted.
+
+### Field Glossary
+
+```{r kbl_definitions}
+#| echo: false
+tbl_rpt_POC_definitions<-POC_definitions%>%
+  mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+         ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+                                      ,is.na(`system name`) ~ source_field_name
+                                      ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+         )%>%
+arrange(system_source_table)
+
+tbl_rpt_POC_definitions%>%
+  # select(-system_source_table
+  #        ,-system_source
+  #        ,-`source table`
+  #        ,-`system name`)%>%
+  select(source_field
+         ,system_reference
+         ,definition
+)%>%
+
+      kable( col.names = NULL
+           ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+  kable_styling( font_size = 10)%>%
+  pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+   column_spec(1) %>%
+  column_spec(3, width = "50em")%>%
+  row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+### Technical Definition
+
+Example SQL logic used for calculating the measure:
+
+```{sql}
+--| eval: false
+
+SELECT *
+FROM (
+SELECT	'PCHEES' AS system_source
+		,'Public four-year institutions' AS sector		
+		,R.academic_year
+		,COUNT(DISTINCT R.index) AS headcount
+		FROM  R
+	WHERE R.collection =2
+			AND R.academic_year>=200910
+			AND R.credit_hours_attempted>0
+	GROUP BY R.academic_year
+
+UNION ALL
+SELECT 'SBCTC' AS system_source
+		,'Public two-year institutions' AS sector	
+		,CAST(T.year  - 1 AS VARCHAR)+ RIGHT(T.year,2) AS academic_year --Formatted year
+		,COUNT(DISTINCT index)
+FROM S S
+	/*DQ_Year provides common display*/
+	INNER JOIN (SELECT DISTINCT YEAR
+						,display_year
+					FROM TD) T
+	ON S.YEAR = T.YEAR 
+WHERE CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2)>=200910
+	AND S.MIS_STAT <>0
+	AND S.FUND_SOURCE_PRIORITY_CATEGORY IS NOT NULL
+GROUP BY CAST(T.display_year  - 1 AS VARCHAR)+ RIGHT(T.display_year,2) --Formatted year
+) U
+ORDER BY sector		
+			,academic_year
+```
+
+## Change Log
+
+| Change Date | Description         |
+|-------------|---------------------|
+| 5/20/2026   | Initial publication |

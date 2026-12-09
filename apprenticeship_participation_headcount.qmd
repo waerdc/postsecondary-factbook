@@ -1,0 +1,97 @@
+
+```{r setup, include=FALSE}
+library(odbc)
+library(DBI)
+library(tidyverse)
+library(magrittr)
+library(readxl)
+library(kableExtra)
+library(DT)
+library(scales)
+```
+
+
+# Annual Apprenticeship Participation
+
+Currently under development in coordination with LNI 
+```{r data_table}
+# caption_text <- paste("Annualized Full-Time Equivalent Enrollment by Sector")
+# last_updated<-paste("Last updated - ", format(Sys.Date(), "%B %d, %Y"))
+# POC_data%>%
+#   arrange(academic_year)%>%
+#   mutate(annual_FTE=comma(round(annual_FTE,0)))%>%
+#   pivot_wider(names_from = academic_year
+#               ,values_from = annual_FTE)%>%
+#   select(-system_source)%>%
+# datatable(  caption = htmltools::tags$caption(
+#     style = 'caption-side: top; text-align: left;'
+#     ,htmltools::tags$strong(caption_text),
+#     htmltools::tags$br(),
+#     htmltools::tags$em(last_updated)
+#         # ,cat(caption_text)
+# )
+#     ,rownames= FALSE
+#     ,escape = FALSE,  # Allow HTML in footer
+#    ,extensions = 'Buttons'
+#    ,options = list(dom = 'lfrtipB',
+#                buttons = c('copy', 'csv'),
+#                lengthMenu = list(c(10,25,50,-1),
+#                                  c(10,25,50,"All"))
+#                ,info = FALSE
+#                ,paging = FALSE
+#                ,searching = FALSE)
+#                )
+#     
+# 
+
+```
+
+## Usage Recomendations
+
+
+## Links
+
+
+## Definitions
+
+### Operational definition
+
+### Field glossary
+
+```{r kbl_definitions}
+# tbl_rpt_POC_definitions<-POC_definitions%>%
+#   mutate(system_source_table = paste(system_source,`source table`,sep=": ")
+#          ,system_reference = case_when(system_source=="SBCTC"~ source_field_name
+#                                       ,is.na(`system name`) ~ source_field_name
+#                                       ,TRUE ~ paste(source_field_name,`system name`,sep=": "))
+#          )%>%
+# arrange(system_source_table)
+# 
+# tbl_rpt_POC_definitions%>%
+#   # select(-system_source_table
+#   #        ,-system_source
+#   #        ,-`source table`
+#   #        ,-`system name`)%>%
+#   select(source_field
+#          ,system_reference
+#          ,definition
+# )%>%
+# 
+#       kable( col.names = NULL
+#            ,caption = "Field name, source reference & definition by data system & table", align = "l")%>%
+#   kable_styling( font_size = 10)%>%
+#   pack_rows(index = table(tbl_rpt_POC_definitions$system_source_table))%>%
+#    column_spec(1) %>%
+#   column_spec(3, width = "50em")%>%
+#   row_spec(0:nrow(tbl_rpt_POC_definitions), extra_css = "padding-top:0; padding-bottom:0;")
+
+```
+
+### Technical Definition
+
+Example logic used for calculating the measure:
+
+```{r}
+
+
+```

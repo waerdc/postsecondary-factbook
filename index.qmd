@@ -1,0 +1,18 @@
+# Factbook Introduction {.unnumbered}
+
+The Education Research and Data Center's (ERDC) Post-secondary Factbook provides is a centralized knowledge repository of the post-secondary and workforce data maintained within Washington's P20W state-wide longitudinal data system.
+
+The Factbook is a coordinated effort to advance data access, literacy, and usage across existing post-secondary and workforce data sources.
+
+ERDC designed this resource to develop consistent data definitions and document appropriate use cases across ERDC's research reports, dashboards, and data request activities. 
+
+This resource is intended to support ERDC data users, consumers and contributors. 
+
+For data users, this resource provides critical contextual knowledge on data sources and data transformations. Researchers using these data can  utilize this resource to confidently use ERDC data and align or contrast data transformations with ERDC reports.  
+
+For consumers, the factbook is a resource to help be more informed about reports and dashboards that utilize ERDC post-secondary and workforce data. This resource provides additional context for common metrics and intended use of these data. 
+
+For data contributors, the factbook is a collaborative transparency tool that seeks to provide insights into ERDC's data transformation methodology and common calculated fields. This resource allows data contributors to help ERDC refine these common definitions, incorporate important contextual knowledge, and communicate critical information to users and consumers of these data. 
+
+The documentation is subject to change.
+
